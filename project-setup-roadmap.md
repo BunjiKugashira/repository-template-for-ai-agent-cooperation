@@ -47,16 +47,17 @@ Return to the [project overview](README.md).
 - [ ] If the project uses Docker, adapt the
       [Docker templates](templates/docker-setup.md), require both build checks,
       and configure production image publication for the selected image host.
-- [ ] Create and install a GitHub App for Release Please, and configure its
+- [ ] Create and install a GitHub App for release publication, and configure its
       client ID and private key as described in the
-      [repository setup guide](repository-setup.md#configure-release-please).
+      [repository setup guide](repository-setup.md#configure-releases-from-main).
 - [ ] Choose the project's initial version before its first release and keep
-      the npm package, lockfile, and Release Please manifest consistent.
+      the npm package and lockfile consistent.
 - [ ] If the application displays a version, derive it from the root package
       version in accordance with the
       [versioning guideline](contribution-guidelines/versioning.md).
-- [ ] Verify that a Release Please pull request runs the required checks and
-      that merging it creates the expected GitHub release.
+- [ ] Protect `main` and verify that a pull request with an unchanged or
+      already tagged version cannot merge. Verify that a valid merge publishes
+      the expected tag and GitHub release.
 - [ ] Define and document the project's build command, release artifacts,
       versioning, and release process.
 - [ ] Configure a CI build that creates and checks the expected artifacts.
