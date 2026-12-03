@@ -34,6 +34,9 @@ Return to the [project overview](README.md).
 
 ## Build and release pipeline
 
+- [ ] If the project uses Docker, adapt the
+      [Docker templates](templates/docker-setup.md), require both build checks,
+      and configure production image publication for the selected image host.
 - [ ] Create and install a GitHub App for Release Please, and configure its
       client ID and private key as described in the
       [repository setup guide](repository-setup.md#configure-release-please).

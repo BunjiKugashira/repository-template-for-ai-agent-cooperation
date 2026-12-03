@@ -72,6 +72,11 @@ them. Follow the
 [deviation guideline](contribution-guidelines/deviations.md) for necessary
 exceptions.
 
+For projects using Docker, follow the
+[Docker setup guide](templates/docker-setup.md) to adapt the optional
+templates and require both Docker build checks. Projects without Docker do
+not need these workflows.
+
 ## Configure Release Please
 
 The included Release Please workflow creates or updates a release pull request

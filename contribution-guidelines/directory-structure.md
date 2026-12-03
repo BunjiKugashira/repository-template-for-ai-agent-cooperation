@@ -10,6 +10,11 @@ must have a `README.md`. This also applies to newly created subdirectories.
 The description must be kept up to date when the directory's purpose or
 boundaries change.
 
+Exception: copied template directories may omit a `README.md` where it would
+overwrite an existing project directory description. Document each such
+exception, its purpose, and its boundaries in the templates area's
+`README.md`.
+
 The `README.md` describes:
 
 - the directory's domain or organizational purpose;
@@ -20,8 +25,9 @@ The `README.md` describes:
 The description documents the domain and establishes clear architectural
 boundaries. It is not technical documentation of the contents and contains no
 references to specific files or functions, including as links or examples.
-The navigation links between directory descriptions required below and the
-project-root links to the repository setup guide and roadmap are exceptions.
+The navigation links required below, the project-root links to the repository
+setup guide and roadmap, and the template exception documentation are
+exceptions.
 
 ## Navigation
 
@@ -31,6 +37,9 @@ Every `README.md` contains relative links:
 - to the `README.md` at the project root;
 - to the `README.md` files of all subdirectories, including nested
   subdirectories.
+
+For a template subdirectory that omits its `README.md` under the exception
+above, link to the directory instead.
 
 Present each subdirectory link with a brief description of its role, rather
 than only as an unannotated navigation entry. Do not duplicate the linked
