@@ -8,7 +8,9 @@ Return to the [project overview](README.md).
 ## Test framework and pipeline
 
 - [ ] Choose and configure a test framework for the project's language.
-- [ ] Add project tests and document how to run them locally.
+- [ ] Add unit and integration tests following the
+      [test-driven development guideline](contribution-guidelines/test-driven-development.md)
+      and document how to run them locally.
 - [ ] Configure and verify test discovery and execution in the VS Code Testing
       tab; list any required extensions.
 - [ ] Replace the `project-tests` placeholder with the real test suite before
