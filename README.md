@@ -1,0 +1,31 @@
+# Repository Template for Collaboration with AI Agents
+
+This repository provides a foundation for new repositories. It supports
+readable code and collaboration between developers and AI agents.
+
+## What belongs here?
+
+Fundamental guidelines, setup guidance, and components that apply to the entire
+template.
+
+## What does not belong here?
+
+Project-specific content from individual repositories and content unrelated to
+the template or collaboration on it.
+
+## When is a subdirectory needed?
+
+When content forms a distinct domain or organizational area that must be
+clearly separated from the other content.
+
+## Repository areas
+
+Local contribution checks are organized under [commit hooks](.husky/README.md).
+
+The [GitHub integration](.github/README.md) includes
+[workflows](.github/workflows/README.md) for automated repository checks.
+
+The [contribution guidelines](contribution-guidelines/README.md) define the
+shared rules for contributors.
+
+For a new project, follow the [repository setup guide](repository-setup.md).

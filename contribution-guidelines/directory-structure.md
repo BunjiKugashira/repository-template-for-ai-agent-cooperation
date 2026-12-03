@@ -1,0 +1,52 @@
+# Directory Structure Guideline
+
+This guideline is mandatory for all contributions, whether created by people
+or AI agents.
+
+## Directory descriptions
+
+Every directory belonging to the repository, including the root directory,
+must have a `README.md`. This also applies to newly created subdirectories.
+The description must be kept up to date when the directory's purpose or
+boundaries change.
+
+The `README.md` describes:
+
+- the directory's domain or organizational purpose;
+- what kinds of content may be placed there;
+- what kinds of content may not be placed there;
+- when a subdirectory must be created for content.
+
+The description documents the domain and establishes clear architectural
+boundaries. It is not technical documentation of the contents and contains no
+references to specific files or functions, including as links or examples.
+The navigation links between directory descriptions required below and the
+project-root link to the repository setup guide are exceptions.
+
+## Navigation
+
+Every `README.md` contains relative links:
+
+- to the `README.md` of the parent directory;
+- to the `README.md` at the project root;
+- to the `README.md` files of all subdirectories, including nested
+  subdirectories.
+
+Present each subdirectory link with a brief description of its role, rather
+than only as an unannotated navigation entry. Do not duplicate the linked
+description's contents.
+
+At the project root, omit the link to the parent directory and the link to its
+own `README.md`. If a directory has no subdirectories, omit their links. If
+the parent directory and project root links have the same target, include both.
+
+Keep the links up to date when creating, moving, or removing directories,
+including in the affected parent directories. Relative paths minimize the
+adjustments needed when moving directories.
+
+## Subdirectories
+
+A subdirectory must be created when content forms a distinct domain or
+organizational area that must be clearly separated from the other content.
+The parent directory's description defines when this applies in its context.
+The new subdirectory also needs its own description.

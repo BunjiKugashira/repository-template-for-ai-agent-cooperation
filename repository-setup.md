@@ -1,0 +1,122 @@
+# Setting Up a New GitHub Repository
+
+This guide covers creating a project from this template, installing the local
+commit checks, and protecting the default branch. The
+[contribution guidelines](contribution-guidelines/) apply to the new project.
+Return to the [project overview](README.md).
+
+## Prerequisites
+
+- Access to this template and permission to create a repository in the chosen
+  personal account or organization.
+- Administrator access to the new repository to configure its settings.
+- Git, the GitHub CLI, and Node.js 18 or later with npm.
+- A GitHub plan and repository visibility that support the desired branch
+  protection features. Organization policies can also restrict settings.
+
+The template's files must be present on its default branch, and the repository
+must be marked as a template on GitHub. If **Use this template** is not
+available, ask a template administrator to enable **Settings > General >
+Template repository** and publish the template first.
+
+## Create and prepare the repository
+
+1. On the template's GitHub page, select **Use this template > Create a new
+   repository**.
+2. Select the owner, enter a repository name and optional description, and
+   choose the visibility. Leave **Include all branches** unchecked: branches
+   created from a template have unrelated histories. Select **Create repository
+   from template**.
+3. Check the new repository's default branch under **Settings > General** and
+   choose the branch that should receive protected changes. The steps below
+   refer to that branch; do not assume it is named `main`.
+4. Clone the new repository, substituting its owner and name:
+
+   ```sh
+   gh repo clone OWNER/REPOSITORY
+   cd REPOSITORY
+   npm ci
+   ```
+
+   `npm ci` installs the dependencies and configures the local commit-message
+   hook. Each contributor must run it after cloning.
+5. Adapt the project description and directory boundaries to the new project.
+   Record the application language or languages in the project documentation
+   when the project has an application. Review the license and any other
+   project-specific settings before publishing.
+6. Create a working branch, stage the setup changes, and commit them using a
+   Conventional Commit message, for example:
+
+   ```sh
+   git switch -c chore/repository-setup
+   # Stage the intended setup changes.
+   git commit -m "chore: configure repository"
+   git push -u origin chore/repository-setup
+   ```
+
+   Open a pull request targeting the default branch. Do not merge it yet.
+
+## Make the commit check available
+
+1. Ensure GitHub Actions is enabled in **Settings > Actions > General** and
+   that the included workflow is permitted by any organization policies.
+2. On the setup pull request, wait for the **Commit messages** workflow and its
+   `commitlint` job to finish successfully. If it does not run, inspect the
+   Actions logs and repository or organization Actions settings.
+3. If the check is not yet available when configuring branch protection, wait
+   for this run to complete, then refresh the settings page. The job must have
+   run before GitHub can offer it as a required check.
+
+## Protect the default branch
+
+The following uses a classic branch protection rule. See
+[GitHub's branch protection documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
+for current options and availability.
+
+1. Open **Settings > Branches > Add classic branch protection rule**.
+2. Enter the exact name of the default branch under **Branch name pattern**.
+3. Enable **Require a pull request before merging** so direct pushes cannot
+   bypass the pull-request check. Configure required approvals according to the
+   project's review process.
+4. Enable **Require status checks to pass before merging**. Search for and
+   select the `commitlint` check from the **Commit messages** workflow. Where
+   offered, select GitHub Actions as its expected source.
+5. Enable **Do not allow bypassing the above settings**. Do not grant bypass
+   permissions for this rule. Leave force pushes and branch deletion disabled.
+6. Save the rule. Repeat for any other branch that must receive only checked
+   changes.
+
+Under **Settings > General > Pull Requests**, enable **Allow rebase merging**
+and disable merge commits and squash merging. Rebase merging carries the
+checked commit messages onto the protected branch; the workflow checks pull
+request commits, not the new message GitHub creates for a merge or squash
+commit.
+
+## Verify the setup
+
+1. Confirm the rule targets the intended default branch and lists `commitlint`
+   as a required check. Confirm the setup pull request cannot merge until the
+   check succeeds and any configured review requirements are met.
+2. Test the local checker with a valid and an invalid message:
+
+   ```sh
+   printf 'feat: add feature\n' | npx --no-install commitlint
+   printf 'invalid message\n' | npx --no-install commitlint
+   ```
+
+   The first command must succeed and the second must report an error.
+3. Before merging the setup pull request, verify that a direct push to the
+   protected branch is rejected. Use an approved, disposable test commit: if
+   the push unexpectedly succeeds, it will become part of the branch history.
+   Stop and correct the protection before proceeding.
+4. To test the server-side failure path, open a separate test pull request with
+   an invalid commit message, confirm `commitlint` fails and merging is
+   blocked, then close the test pull request without merging it.
+5. Once the setup pull request passes all requirements, merge it using **Rebase
+   and merge**.
+
+The local hook can be bypassed and the workflow runs on pull requests, not on
+every push to every branch. Branch protection enforces the check only for its
+target branches. Protect each branch that needs this guarantee and avoid
+bypass permissions. GitHub's initial commit created from a template predates
+these checks; they do not retroactively validate existing history.
