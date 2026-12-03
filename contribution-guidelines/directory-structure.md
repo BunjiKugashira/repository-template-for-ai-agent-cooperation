@@ -21,7 +21,7 @@ The description documents the domain and establishes clear architectural
 boundaries. It is not technical documentation of the contents and contains no
 references to specific files or functions, including as links or examples.
 The navigation links between directory descriptions required below and the
-project-root link to the repository setup guide are exceptions.
+project-root links to the repository setup guide and roadmap are exceptions.
 
 ## Navigation
 
