@@ -58,15 +58,20 @@ Template repository** and publish the template first.
 
    Open a pull request targeting the default branch. Do not merge it yet.
 
-## Make the commit check available
+## Make the required checks available
 
 1. Ensure GitHub Actions is enabled in **Settings > Actions > General** and
    that the included workflow is permitted by any organization policies.
-2. On the setup pull request, wait for the **Commit messages** workflow and its
-   `commitlint` job to finish successfully. If it does not run, inspect the
-   Actions logs and repository or organization Actions settings.
-3. If the check is not yet available when configuring branch protection, wait
-   for this run to complete, then refresh the settings page. The job must have
+2. On the setup pull request, wait for the **Commit messages** workflow's
+   `commitlint` job and the **Tests** workflow's `project-tests` job to finish
+   successfully. If either does not run, inspect the Actions logs and
+   repository or organization Actions settings.
+3. The test job is a temporary placeholder: it reports success without
+   running tests. When introducing tests, replace its steps with the real
+   suite before merging, keeping the same job name and required check. Follow
+   the [continuous integration guideline](contribution-guidelines/continuous-integration.md).
+4. If a check is not yet available when configuring branch protection, wait
+   for its run to complete, then refresh the settings page. The job must have
    run before GitHub can offer it as a required check.
 
 ## Protect the default branch
@@ -81,8 +86,9 @@ for current options and availability.
    bypass the pull-request check. Configure required approvals according to the
    project's review process.
 4. Enable **Require status checks to pass before merging**. Search for and
-   select the `commitlint` check from the **Commit messages** workflow. Where
-   offered, select GitHub Actions as its expected source.
+   select the `commitlint` check from the **Commit messages** workflow and
+   `project-tests` from the **Tests** workflow. Where offered, select GitHub
+   Actions as the expected source for each check.
 5. Enable **Do not allow bypassing the above settings**. Do not grant bypass
    permissions for this rule. Leave force pushes and branch deletion disabled.
 6. Save the rule. Repeat for any other branch that must receive only checked
@@ -97,8 +103,9 @@ commit.
 ## Verify the setup
 
 1. Confirm the rule targets the intended default branch and lists `commitlint`
-   as a required check. Confirm the setup pull request cannot merge until the
-   check succeeds and any configured review requirements are met.
+   and `project-tests` as required checks. Confirm pull
+   requests cannot merge until the required checks succeed and any configured
+   review requirements are met.
 2. Test the local checker with a valid and an invalid message:
 
    ```sh
@@ -116,6 +123,10 @@ commit.
    blocked, then close the test pull request without merging it.
 5. Once the setup pull request passes all requirements, merge it using **Rebase
    and merge**.
+
+When the placeholder is replaced with real tests, also verify on an unmerged
+pull request that a failing test blocks merging and that the required test
+check succeeds after the failure is corrected.
 
 The local hook can be bypassed and the workflow runs on pull requests, not on
 every push to every branch. Branch protection enforces the check only for its

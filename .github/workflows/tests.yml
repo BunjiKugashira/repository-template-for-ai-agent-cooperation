@@ -1,0 +1,13 @@
+name: Tests
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  project-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder for project tests
+        run: echo "::warning::No project tests are configured; this check is a placeholder."
