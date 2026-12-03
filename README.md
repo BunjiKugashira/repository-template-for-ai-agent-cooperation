@@ -42,8 +42,8 @@ and its [database health endpoint](templates/react/src/app/api/health/), plus
 [shared application logic](templates/react/src/lib/). Its
 [database area](templates/react/prisma/) and
 [GitHub integration](templates/react/.github/) with
-[workflow templates](templates/react/.github/workflows/) complete the starting
-point.
+[workflow templates](templates/react/.github/workflows/) complement its
+[Visual Studio Code integration](templates/react/.vscode/).
 
 For a new project, follow the [repository setup guide](repository-setup.md)
 and track remaining work in the [project setup roadmap](project-setup-roadmap.md).

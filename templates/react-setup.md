@@ -7,13 +7,19 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
 1. Use Node.js 24.15 or later in the Node.js 24 release line and npm. Review
    the destination before copying: the template replaces the existing
    `.github/workflows/tests.yml` placeholder with a real test workflow and
-   supplies application, TypeScript, Prisma, PostCSS, ESLint, and Vitest
-   configuration. Merge any existing destination files instead of overwriting
-   needed project-specific content.
+   supplies application, TypeScript, Prisma, PostCSS, ESLint, Vitest, and
+   VS Code configuration. It replaces `.vscode/extensions.json` and
+   `.vscode/launch.json`. Merge existing recommendations and launch
+   configurations instead of overwriting needed project-specific content.
+   In particular, merge both lists when using the React and .NET templates
+   together; their test workflows must also be combined.
 
    ```sh
    cp -rf templates/react/. .
    ```
+
+   If merging is necessary, copy individual files or preserve and merge the
+   existing files instead of running this command unchanged.
 
    The copied directories deliberately contain no `README.md`. Create or update
    the project directory descriptions and navigation as required by the
@@ -82,25 +88,12 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    The starter application language is English. Record the project's actual
    application languages in its documentation and adapt the interface and
    `html` language when choosing other languages.
-5. Add `vitest.explorer` and `dbaeumer.vscode-eslint` to the existing VS Code
-   extension recommendations. Merge a launch configuration such as this into
-   `.vscode/launch.json`, preserving existing configurations:
-
-   ```json
-   {
-     "name": "Start Next.js",
-     "type": "node",
-     "request": "launch",
-     "runtimeExecutable": "npm",
-     "runtimeArgs": ["run", "dev"],
-     "console": "integratedTerminal"
-   }
-   ```
-
-   Ensure the launched process receives its database configuration securely,
-   without placing values in the shared launch configuration. Verify launch
-   and that the Vitest extension discovers and runs the tests in the VS Code
-   Testing tab.
+5. Open the project root in VS Code and install the recommended Vitest and
+   ESLint extensions; recommendations do not install extensions automatically.
+   Use the copied **Start Next.js** launch configuration. Ensure the launched
+   process receives its database configuration securely, without placing
+   values in the shared launch configuration. Verify launch and that the
+   Vitest extension discovers and runs the tests in the VS Code Testing tab.
 6. Run the checks locally:
 
    ```sh

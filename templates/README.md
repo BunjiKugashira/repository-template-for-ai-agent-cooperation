@@ -34,6 +34,8 @@ the [API area](react/src/app/api/), its
 [database area](react/prisma/) describes the data model. Its
 [GitHub integration](react/.github/) contains
 [workflow templates](react/.github/workflows/).
+Its [Visual Studio Code integration](react/.vscode/) supports development
+and testing.
 
 ## Copying templates
 
@@ -51,8 +53,9 @@ separation.
 
 The [Docker setup guide](docker-setup.md) is kept outside the copied directory.
 
-The React template and its subdirectories also omit directory descriptions so
-they do not overwrite existing project descriptions. The template contains
-application, database, test, and CI starting points, not project-specific
-business features. Separate distinct responsibilities into subdirectories.
+The React template and its subdirectories, including `.vscode`, also omit
+directory descriptions so they do not overwrite existing project descriptions.
+The template contains application, database, test, CI, and shared editor
+starting points, not project-specific business features or personal editor
+preferences. Separate distinct responsibilities into subdirectories.
 The [React setup guide](react-setup.md) is kept outside the copied directory.
