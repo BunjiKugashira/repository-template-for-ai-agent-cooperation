@@ -3,11 +3,16 @@ name: Tests
 on:
   pull_request:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   project-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Placeholder for project tests
-        run: echo "::warning::No project tests are configured; this check is a placeholder."
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm run test:pr-changelog

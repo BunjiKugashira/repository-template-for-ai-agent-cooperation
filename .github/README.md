@@ -24,3 +24,6 @@ clearly separated from other GitHub-related content.
 ## Subdirectories
 
 The [workflows](workflows/README.md) coordinate automated repository checks.
+
+The [pull request changelog automation](pr-changelog/README.md) maintains
+change summaries for contributions.

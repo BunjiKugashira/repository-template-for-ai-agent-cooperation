@@ -72,6 +72,40 @@ them. Follow the
 [deviation guideline](contribution-guidelines/deviations.md) for necessary
 exceptions.
 
+## Pull request changelogs
+
+Once the changelog workflow and its supporting code are on the default
+branch, it adds a `Changelog` section to pull request descriptions and refreshes
+it when a pull request is opened, reopened, updated with commits, or edited.
+Each entry is a commit subject, including maintenance commits; it is not an
+AI-generated summary or the release changelog. GitHub App-created release
+pull requests are handled in the same way.
+
+The text between `<!-- pr-changelog:start -->` and
+`<!-- pr-changelog:end -->` is managed automatically. Keep manual descriptions
+outside those markers. If the markers are incomplete, duplicated, or reversed,
+the workflow fails rather than replacing content. Fix the markers or remove
+both and rerun the workflow. The workflow can also be started manually with a
+pull request number to update an existing pull request or retry a failed run.
+It reads the current description immediately before updating it, but a
+simultaneous manual edit can still be overwritten; avoid editing while the
+workflow is running. Base-branch changes alone do not trigger an update.
+Events created by another workflow's `GITHUB_TOKEN` may not trigger this
+workflow; use a GitHub App token for such automation or run it manually.
+
+The workflow uses the GitHub-provided token with pull request write access and
+checks out only the trusted default branch, never pull request code. Keep the
+workflow and its dependencies on the default branch trusted. The test
+workflow runs on pull request code with read-only permissions. Verify the
+changelog workflow in GitHub with a pull request and another commit after
+setup, including a fork if the project accepts fork contributions.
+Organization policies may restrict workflows or token permissions.
+
+Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
+test discovery, install the recommended Node.js testing extension and use
+Node.js 19 or later for the extension; Node.js 24 is recommended. These tests
+run in the required `project-tests` check alongside any application tests.
+
 For projects using Docker, follow the
 [Docker setup guide](templates/docker-setup.md) to adapt the optional
 templates and require both Docker build checks. Projects without Docker do
@@ -117,7 +151,8 @@ skip versioning.
 
 Check that a releasable change creates a release pull request, that its
 required checks run, and that merging it creates a tag and GitHub release.
-The existing test check is only a placeholder until the project adds tests.
+The existing test check covers repository automation; add application tests
+when the project introduces an application.
 See the
 [Release Please action documentation](https://github.com/googleapis/release-please-action#github-credentials)
 for credential and workflow details.
@@ -130,9 +165,9 @@ for credential and workflow details.
    `commitlint` job and the **Tests** workflow's `project-tests` job to finish
    successfully. If either does not run, inspect the Actions logs and
    repository or organization Actions settings.
-3. The test job is a temporary placeholder: it reports success without
-   running tests. When introducing tests, replace its steps with the real
-   suite before merging, keeping the same job name and required check. Follow
+3. The test job initially runs the repository automation tests. When introducing
+   application tests, add them before merging, preserving the existing tests,
+   job name, and required check. Follow
    the [continuous integration guideline](contribution-guidelines/continuous-integration.md).
 4. If a check is not yet available when configuring branch protection, wait
    for its run to complete, then refresh the settings page. The job must have
@@ -188,7 +223,7 @@ commit.
 5. Once the setup pull request passes all requirements, merge it using **Rebase
    and merge**.
 
-When the placeholder is replaced with real tests, also verify on an unmerged
+When application tests are added, also verify on an unmerged
 pull request that a failing test blocks merging and that the required test
 check succeeds after the failure is corrected.
 

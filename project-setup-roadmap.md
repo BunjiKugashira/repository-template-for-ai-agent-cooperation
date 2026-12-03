@@ -7,6 +7,9 @@ Return to the [project overview](README.md).
 
 ## Test framework and pipeline
 
+- [ ] Verify automatic pull request changelogs and their test workflow on
+      GitHub as described in the
+      [setup guide](repository-setup.md#pull-request-changelogs).
 - [ ] If the project uses .NET, consider the
       [.NET template](templates/dotnet-setup.md) for its API and test setup.
 - [ ] If the project uses React, consider the
@@ -18,8 +21,8 @@ Return to the [project overview](README.md).
       and document how to run them locally.
 - [ ] Configure and verify test discovery and execution in the VS Code Testing
       tab; list any required extensions.
-- [ ] Replace the `project-tests` placeholder with the real test suite before
-      merging the tests, preserving the required check.
+- [ ] Add application tests to `project-tests` before merging them, preserving
+      its existing automation tests and the required check.
 - [ ] Verify that passing tests pass CI and a failing test blocks a pull
       request from merging.
 

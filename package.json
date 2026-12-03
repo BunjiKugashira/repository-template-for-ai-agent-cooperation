@@ -2,7 +2,8 @@
   "name": "repository-template-for-ai-agent-cooperation",
   "private": true,
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:pr-changelog": "node --test .github/pr-changelog/update.test.cjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
