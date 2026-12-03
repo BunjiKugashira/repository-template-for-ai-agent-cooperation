@@ -18,4 +18,5 @@
     <ProjectReference Include="../../src/Project.Api/Project.Api.csproj" />
     <Using Include="Xunit" />
   </ItemGroup>
+  <Import Project="../../src/Project.Api/ProjectVersion.targets" />
 </Project>
