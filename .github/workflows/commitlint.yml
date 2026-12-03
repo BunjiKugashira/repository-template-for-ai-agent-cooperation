@@ -22,4 +22,10 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: npx --no-install commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+        run: |
+          git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null
+          commits="$(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")"
+          while IFS= read -r commit; do
+            [ -n "$commit" ] || continue
+            git show -s --format=%B "$commit" | npx --no-install commitlint --verbose
+          done <<< "$commits"
