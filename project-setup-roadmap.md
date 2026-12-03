@@ -20,6 +20,9 @@ Return to the [project overview](README.md).
 
 - [ ] Choose and configure a linter for the project's language and document
       how to run it locally.
+- [ ] Configure the linter to enforce the
+      [code organization guideline](contribution-guidelines/code-organization.md)
+      wherever supported, including import and declaration ordering.
 - [ ] Add any required VS Code extensions to the project's recommendations.
 - [ ] Add a pull request CI check that runs the linter and fails on violations.
 - [ ] Require the lint check on protected branches and verify that a lint

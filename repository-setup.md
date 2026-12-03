@@ -59,6 +59,12 @@ Template repository** and publish the template first.
 
    Open a pull request targeting the default branch. Do not merge it yet.
 
+When setting up the project linter, configure it to enforce the
+[code organization guideline](contribution-guidelines/code-organization.md)
+wherever the language and tooling support it. Follow the
+[deviation guideline](contribution-guidelines/deviations.md) for necessary
+exceptions.
+
 ## Make the required checks available
 
 1. Ensure GitHub Actions is enabled in **Settings > Actions > General** and
