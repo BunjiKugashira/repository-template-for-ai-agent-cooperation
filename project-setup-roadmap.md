@@ -7,6 +7,8 @@ Return to the [project overview](README.md).
 
 ## Test framework and pipeline
 
+- [ ] If the project uses .NET, consider the
+      [.NET template](templates/dotnet-setup.md) for its API and test setup.
 - [ ] If the project uses React, consider the
       [React template](templates/react-setup.md) for its application and test
       setup.

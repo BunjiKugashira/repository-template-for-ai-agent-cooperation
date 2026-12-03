@@ -37,6 +37,15 @@ the [API area](react/src/app/api/), its
 Its [Visual Studio Code integration](react/.vscode/) supports development
 and testing.
 
+The [.NET template](dotnet/) provides a database-backed API starting point.
+Its [application area](dotnet/src/) contains the [API](dotnet/src/Project.Api/),
+and its [test area](dotnet/tests/) contains
+[API tests](dotnet/tests/Project.Api.Tests/). Its
+[GitHub integration](dotnet/.github/) contains
+[workflow templates](dotnet/.github/workflows/).
+Its [Visual Studio Code integration](dotnet/.vscode/) supports development
+and testing.
+
 ## Copying templates
 
 Templates must be prepared for copying into a project without overwriting
@@ -59,3 +68,10 @@ The template contains application, database, test, CI, and shared editor
 starting points, not project-specific business features or personal editor
 preferences. Separate distinct responsibilities into subdirectories.
 The [React setup guide](react-setup.md) is kept outside the copied directory.
+
+The .NET template and its subdirectories, including `.vscode`, omit directory
+descriptions for the same reason. The template contains API, database, test,
+CI, and shared editor starting points, not project-specific business features
+or personal editor preferences. Create subdirectories for distinct
+responsibilities. The [.NET setup guide](dotnet-setup.md) is outside the copied
+directory.

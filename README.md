@@ -43,7 +43,15 @@ and its [database health endpoint](templates/react/src/app/api/health/), plus
 [database area](templates/react/prisma/) and
 [GitHub integration](templates/react/.github/) with
 [workflow templates](templates/react/.github/workflows/) complement its
-[Visual Studio Code integration](templates/react/.vscode/).
+[Visual Studio Code integration](templates/react/.vscode/). The
+[.NET starting point](templates/dotnet/) includes an
+[application area](templates/dotnet/src/) with an
+[API](templates/dotnet/src/Project.Api/), a
+[test area](templates/dotnet/tests/) with
+[API tests](templates/dotnet/tests/Project.Api.Tests/), and
+[GitHub integration](templates/dotnet/.github/) with
+[workflow templates](templates/dotnet/.github/workflows/), plus
+[Visual Studio Code integration](templates/dotnet/.vscode/).
 
 For a new project, follow the [repository setup guide](repository-setup.md)
 and track remaining work in the [project setup roadmap](project-setup-roadmap.md).
