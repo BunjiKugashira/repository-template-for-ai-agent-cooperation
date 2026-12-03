@@ -16,3 +16,4 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm run test:pr-changelog
+      - run: node --test .github/rulesets/rulesets.test.cjs
