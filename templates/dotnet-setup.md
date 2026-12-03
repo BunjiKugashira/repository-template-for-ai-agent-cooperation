@@ -4,7 +4,9 @@ This optional starter uses ASP.NET Core, C#, Entity Framework Core, and
 PostgreSQL. Return to the [template overview](README.md) or the
 [project root](../README.md).
 
-1. Install the .NET 11 SDK. Review existing destination files before copying.
+1. Install the .NET 11 SDK and a supported Node.js version as described in the
+   [repository setup guide](../repository-setup.md#prerequisites). Review
+   existing destination files before copying.
    The template replaces `.github/workflows/tests.yml` with a .NET workflow;
    merge the workflows if the project already has another test suite, such
    as the React template. It also replaces `.vscode/extensions.json`,
@@ -84,5 +86,9 @@ PostgreSQL. Return to the [template overview](README.md) or the
 
    The starter's user-facing messages are in English. Record the project's
    actual application languages and adapt those messages if necessary. The
-   root npm package version remains the
-   [version source of truth](../contribution-guidelines/versioning.md).
+   build reads the root npm package version for .NET assembly and package
+   metadata. Node.js and the root `package.json` must be available to each
+   build; a missing or NuGet-invalid version fails the build. The root version
+   takes precedence over MSBuild `Version` and `PackageVersion` properties;
+   other assembly version properties must match it. The package version remains
+   the [version source of truth](../contribution-guidelines/versioning.md).

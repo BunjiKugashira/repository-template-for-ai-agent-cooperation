@@ -13,4 +13,5 @@
     </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
   </ItemGroup>
+  <Import Project="ProjectVersion.targets" />
 </Project>
