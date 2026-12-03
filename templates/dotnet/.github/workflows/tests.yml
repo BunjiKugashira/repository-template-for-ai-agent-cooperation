@@ -26,6 +26,8 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -34,7 +36,18 @@ jobs:
         with:
           dotnet-version: "11.0.x"
       - run: npm run test:pr-changelog
+      - run: node --test .github/release/release.test.cjs
       - run: node --test .github/rulesets/rulesets.test.cjs
+      - name: Validate release version
+        if: github.base_ref == 'main'
+        uses: actions/github-script@v9
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        with:
+          script: |
+            const { assertTagUnused, checkVersions, readBasePackage } = require("./.github/release/release.cjs");
+            const version = checkVersions(readBasePackage(process.env.BASE_SHA), require("./package.json"), require("./package-lock.json"));
+            await assertTagUnused(github, context.repo.owner, context.repo.repo, version);
       - run: dotnet restore Project.slnx
       - run: dotnet format Project.slnx --verify-no-changes --no-restore
       - run: dotnet build Project.slnx --no-restore --warnaserror

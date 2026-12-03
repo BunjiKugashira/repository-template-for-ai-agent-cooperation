@@ -23,7 +23,8 @@ branches change. Use the least permissions needed by the workflow.
 
 ## Initial template
 
-The initial `project-tests` job runs the pull request changelog automation and
-branch ruleset tests. It does not provide evidence that a project's application
-is tested. Add application tests as soon as an application is introduced. The
-existing commit message check does not substitute for tests.
+The initial `project-tests` job runs the pull request changelog, release
+automation, and branch ruleset tests. It also checks release versions for pull
+requests targeting `main`. It does not provide evidence that a project's
+application is tested. Add application tests as soon as an application is
+introduced. The existing commit message check does not substitute for tests.

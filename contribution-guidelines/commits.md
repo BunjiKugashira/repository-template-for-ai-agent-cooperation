@@ -11,8 +11,7 @@ such as `feature/`, `bugfix/`, `chore/`, or `docs/`. Integrate changes into
 those branches through a pull request.
 
 Automation must also create changes on a separate, appropriately prefixed
-branch and use a pull request. Release Please uses its own descriptive
-`release-please--branches--` prefix for release branches.
+branch and use a pull request.
 
 ## Commit scope
 
