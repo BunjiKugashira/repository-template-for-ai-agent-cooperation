@@ -147,7 +147,8 @@ check rejects an unchanged version, an inconsistent lockfile, and an existing
 release tag. On the first pull request to a `main` branch without a package,
 the existing project version can be used if its tag does not exist. Changes
 targeting other branches do not require a version change. Keep the development
-branch's version in sync with `main` through a pull request.
+branch's version in sync with `main` through a pull request using a merge
+commit, so the shared branch history is preserved.
 
 Before the first merge to `main`, a repository administrator must:
 
@@ -199,13 +200,26 @@ later. Adapt the targets if the project uses another protected default branch.
 See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository#importing-a-ruleset)
 for availability and current instructions.
 
+For an existing repository, update the corresponding active rulesets instead
+of leaving older overlapping rulesets in force. GitHub applies all applicable
+rulesets, so conflicting merge-method restrictions can block pull requests.
+
 The rulesets require a pull request, the `commitlint` and `project-tests`
-checks from GitHub Actions, an up-to-date branch, and rebase merging. They
+checks from GitHub Actions, and an up-to-date branch. `develop` allows merge
+commits and rebase merging; `master` and `main` require merge commits. They
 block force pushes and branch deletion, and contain no bypass actors. They do
 not require review approval; configure approvals according to the project's
-review process. Under **Settings > General > Pull Requests**, enable **Allow
-rebase merging**. Rebase merging carries the checked commit messages onto the
-protected branch.
+review process. Under **Settings > General > Pull Requests**, enable both
+**Allow merge commits** and **Allow rebase merging**.
+
+Use **Create a merge commit** for releases and when bringing `main` back into
+`develop`; rebasing between these branches creates different commit identities
+and breaks their shared ancestry. Rebase remains available for ordinary
+working-branch pull requests into `develop`. Give merge commits a Conventional
+Commit message, as required by the commit guideline; the commit check skips
+merge commits and does not validate their messages. If branch histories have
+already diverged, resolve any conflicts carefully in a working branch and
+merge the reconciliation through a pull request before the next release.
 
 GitHub requires explicitly named checks; add any new required CI checks to
 both rulesets. GitHub may consider skipped or neutral checks successful, so
@@ -241,8 +255,9 @@ permissions.
 4. To test the server-side failure path, open a separate test pull request with
    an invalid commit message, confirm `commitlint` fails and merging is
    blocked, then close the test pull request without merging it.
-5. Once the setup pull request passes all requirements, merge it using **Rebase
-   and merge**.
+5. Once the setup pull request passes all requirements, use **Create a merge
+   commit** for `main` or `master`. For `develop`, use either **Create a merge
+   commit** or **Rebase and merge**.
 
 When application tests are added, also verify on an unmerged
 pull request that a failing test blocks merging and that the required test
