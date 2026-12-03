@@ -32,6 +32,16 @@ Return to the [project overview](README.md).
 
 ## Build and release pipeline
 
+- [ ] Create and install a GitHub App for Release Please, and configure its
+      client ID and private key as described in the
+      [repository setup guide](repository-setup.md#configure-release-please).
+- [ ] Choose the project's initial version before its first release and keep
+      the npm package, lockfile, and Release Please manifest consistent.
+- [ ] If the application displays a version, derive it from the root package
+      version in accordance with the
+      [versioning guideline](contribution-guidelines/versioning.md).
+- [ ] Verify that a Release Please pull request runs the required checks and
+      that merging it creates the expected GitHub release.
 - [ ] Define and document the project's build command, release artifacts,
       versioning, and release process.
 - [ ] Configure a CI build that creates and checks the expected artifacts.

@@ -65,6 +65,51 @@ wherever the language and tooling support it. Follow the
 [deviation guideline](contribution-guidelines/deviations.md) for necessary
 exceptions.
 
+## Configure Release Please
+
+The included Release Please workflow creates or updates a release pull request
+from releasable Conventional Commits on the default branch. The pull request
+updates the npm version, lockfile, release manifest, and changelog. After it is
+merged, a subsequent workflow run creates a GitHub tag and release. It does
+not publish the private npm package.
+
+The initial version is `0.1.0`. Before the first release, a new project may
+choose another starting version: use `npm version <version> --no-git-tag-version`
+and update the root entry in `.release-please-manifest.json` to match. Do not
+manually change the manifest after Release Please has made releases.
+The `version` in the root `package.json` is the source of truth, including for
+any application version shown in the UI; see the
+[versioning guideline](contribution-guidelines/versioning.md).
+
+Before the first merge to the default branch, a repository administrator must:
+
+1. [Register a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
+   and give it repository permissions **Contents: read and write**,
+   **Issues: read and write**, and **Pull requests: read and write**. Disable
+   the webhook if it is not needed.
+2. Install the app on the new repository. Do not grant it permission to bypass
+   branch protection. Restrict its installation to the intended repositories.
+3. Generate an app private key. Under **Settings > Secrets and variables >
+   Actions**, add the app's client ID as the repository variable
+   `RELEASE_APP_CLIENT_ID` and its private key as the repository secret
+   `RELEASE_APP_PRIVATE_KEY`. The administrator must handle the key directly;
+   never share it with an AI agent or commit it.
+
+The workflow creates a short-lived installation token for this repository.
+An app token allows the generated release pull request to trigger the required
+checks; the default `GITHUB_TOKEN` generally does not trigger workflows for
+events it creates. If configuration was completed after a push, run **Release
+Please** manually from the Actions tab on the default branch. Missing or
+incorrect app configuration causes the workflow to fail rather than silently
+skip versioning.
+
+Check that a releasable change creates a release pull request, that its
+required checks run, and that merging it creates a tag and GitHub release.
+The existing test check is only a placeholder until the project adds tests.
+See the
+[Release Please action documentation](https://github.com/googleapis/release-please-action#github-credentials)
+for credential and workflow details.
+
 ## Make the required checks available
 
 1. Ensure GitHub Actions is enabled in **Settings > Actions > General** and
