@@ -25,9 +25,10 @@ than committed directly to protected branches.
 GitHub workflows check contributions and maintain a changelog in pull request
 descriptions. Importable rulesets provide branch protection, including
 required checks. The release workflow publishes a release when a change is
-merged into `main`, using the project version maintained in the contributing
-change. Repository administrators must configure the necessary GitHub App
-and protection settings before relying on these workflows.
+merged into `main`. Pull requests into `develop` receive an automatic version
+increment on their working branch; not every version is released. Repository
+administrators must configure the necessary GitHub App and protection settings
+before relying on these workflows.
 
 The initial test check covers the repository automation; projects must add
 their own application tests and adapt their checks as they grow. Automation

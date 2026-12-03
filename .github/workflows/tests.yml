@@ -21,7 +21,14 @@ jobs:
       - run: node --test .github/workflows/commitlint.test.cjs
       - run: npm run test:pr-changelog
       - run: node --test .github/release/release.test.cjs
+      - run: node --test .github/release/version.test.cjs
       - run: node --test .github/rulesets/rulesets.test.cjs
+      - name: Validate develop version
+        if: github.base_ref == 'develop'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node .github/release/check-develop.cjs
       - name: Validate release version
         if: github.base_ref == 'main'
         uses: actions/github-script@v9
