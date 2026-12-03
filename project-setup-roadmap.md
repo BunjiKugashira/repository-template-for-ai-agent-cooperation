@@ -3,7 +3,7 @@
 Use this checklist when creating a project from the template. Follow the
 [repository setup guide](repository-setup.md) for GitHub configuration and the
 [contribution guidelines](contribution-guidelines/) throughout.
-Return to the [project overview](README.md).
+Return to the [project overview](.github/README.md).
 
 ## Test framework and pipeline
 

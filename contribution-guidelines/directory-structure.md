@@ -25,16 +25,19 @@ The `README.md` describes:
 The description documents the domain and establishes clear architectural
 boundaries. It is not technical documentation of the contents and contains no
 references to specific files or functions, including as links or examples.
-The navigation links required below, the project-root links to the repository
-setup guide and roadmap, and the template exception documentation are
-exceptions.
+The navigation links required below, links to the repository setup guide and
+roadmap, and the template exception documentation are exceptions.
+
+The project README at `.github/README.md` also serves as the repository's
+public overview. It may describe the project as a whole in addition to
+documenting the purpose and boundaries of its own directory.
 
 ## Navigation
 
 Every `README.md` contains relative links:
 
 - to the `README.md` of the parent directory;
-- to the `README.md` at the project root;
+- to the project README at `.github/README.md`;
 - to the `README.md` files of all subdirectories, including nested
   subdirectories.
 
@@ -45,9 +48,10 @@ Present each subdirectory link with a brief description of its role, rather
 than only as an unannotated navigation entry. Do not duplicate the linked
 description's contents.
 
-At the project root, omit the link to the parent directory and the link to its
-own `README.md`. If a directory has no subdirectories, omit their links. If
-the parent directory and project root links have the same target, include both.
+At the project root, omit the link to the parent directory. In the project
+README, omit the link to itself. If a directory has no subdirectories, omit
+their links. If the parent directory and project README links have the same
+target, include both.
 
 Keep the links up to date when creating, moving, or removing directories,
 including in the affected parent directories. Relative paths minimize the

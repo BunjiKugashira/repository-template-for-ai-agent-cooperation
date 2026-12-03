@@ -2,7 +2,7 @@
 
 This optional starter uses Next.js (React), TypeScript, Tailwind CSS, Prisma
 with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
-[project root](../README.md).
+[project overview](../.github/README.md).
 
 1. Use Node.js 24.15 or later in the Node.js 24 release line and npm. Review
    the destination before copying: the template replaces the existing

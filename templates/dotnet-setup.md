@@ -2,7 +2,7 @@
 
 This optional starter uses ASP.NET Core, C#, Entity Framework Core, and
 PostgreSQL. Return to the [template overview](README.md) or the
-[project root](../README.md).
+[project overview](../.github/README.md).
 
 1. Install the .NET 11 SDK and a supported Node.js version as described in the
    [repository setup guide](../repository-setup.md#prerequisites). Review

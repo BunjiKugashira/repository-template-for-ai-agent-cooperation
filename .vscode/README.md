@@ -19,4 +19,4 @@ clearly separated from the other configuration.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../README.md)
+- [Project README](../.github/README.md)

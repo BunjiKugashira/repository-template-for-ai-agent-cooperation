@@ -20,4 +20,4 @@ clearly separated from the other workflow content.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../../README.md)
+- [Project README](../README.md)
