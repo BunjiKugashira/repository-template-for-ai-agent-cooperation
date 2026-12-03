@@ -3,6 +3,17 @@
 This guideline is mandatory for all contributions, whether created by people
 or AI agents.
 
+## Working branches
+
+Never create commits directly on `develop`, `master`, or `main`. Create commits
+on a working branch with a descriptive name and an appropriate purpose prefix,
+such as `feature/`, `bugfix/`, `chore/`, or `docs/`. Integrate changes into
+those branches through a pull request.
+
+Automation must also create changes on a separate, appropriately prefixed
+branch and use a pull request. Release Please uses its own descriptive
+`release-please--branches--` prefix for release branches.
+
 ## Commit scope
 
 Each commit should represent one coherent functional change. One commit means

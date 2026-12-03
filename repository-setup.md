@@ -47,8 +47,9 @@ Template repository** and publish the template first.
    launch configuration when the application is introduced, and configure
    Testing tab integration when tests are added. Review the license and any
    other project-specific settings before publishing.
-6. Create a working branch, stage the setup changes, and commit them using a
-   Conventional Commit message, for example:
+6. Create a descriptively named working branch with a suitable prefix, stage
+   the setup changes, and commit them using a Conventional Commit message.
+   Never commit directly on `develop`, `master`, or `main`. For example:
 
    ```sh
    git switch -c chore/repository-setup
@@ -143,8 +144,8 @@ for current options and availability.
    Actions as the expected source for each check.
 5. Enable **Do not allow bypassing the above settings**. Do not grant bypass
    permissions for this rule. Leave force pushes and branch deletion disabled.
-6. Save the rule. Repeat for any other branch that must receive only checked
-   changes.
+6. Save the rule. Repeat for `develop`, `master`, and `main` if they exist,
+   and for any other branch that must receive only checked changes.
 
 Under **Settings > General > Pull Requests**, enable **Allow rebase merging**
 and disable merge commits and squash merging. Rebase merging carries the
