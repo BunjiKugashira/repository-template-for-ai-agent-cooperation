@@ -11,14 +11,10 @@ remaining setup work. Return to the [project overview](README.md).
 - Access to this template and permission to create a repository in the chosen
   personal account or organization.
 - Administrator access to the new repository to configure its settings.
-- Git, the GitHub CLI, and Node.js 18 or later with npm.
+- Git, the GitHub CLI, and Node.js 24.15 or later with npm. Use a supported
+  Node.js release; Node.js 24 LTS is recommended.
 - A GitHub plan and repository visibility that support the desired branch
   protection features. Organization policies can also restrict settings.
-
-Commitlint is limited to version 19 because version 20 currently resolves
-dependencies requiring Node.js 20, and version 21 requires Node.js 22.12 or
-later. This base template supports Node.js 18. Revisit this constraint when
-the minimum Node.js version or Commitlint's dependencies change.
 
 The template's files must be present on its default branch, and the repository
 must be marked as a template on GitHub. If **Use this template** is not
@@ -121,8 +117,7 @@ See [GitHub's Actions policy guidance](https://docs.github.com/en/actions/how-to
 and [security guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 
 Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
-test discovery, install the recommended Node.js testing extension and use
-Node.js 19 or later for the extension; Node.js 24 is recommended. These tests
+test discovery, install the recommended Node.js testing extension. These tests
 run in the required `project-tests` check alongside any application tests.
 Run the release and ruleset tests with
 `node --test .github/release/release.test.cjs .github/rulesets/rulesets.test.cjs`.
