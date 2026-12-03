@@ -11,9 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           package-manager-cache: false
       - run: npm run test:pr-changelog
+      - run: node --test .github/release/release.test.cjs
       - run: node --test .github/rulesets/rulesets.test.cjs
+      - name: Validate release version
+        if: github.base_ref == 'main'
+        uses: actions/github-script@v9
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        with:
+          script: |
+            const { assertTagUnused, checkVersions, readBasePackage } = require("./.github/release/release.cjs");
+            const version = checkVersions(readBasePackage(process.env.BASE_SHA), require("./package.json"), require("./package-lock.json"));
+            await assertTagUnused(github, context.repo.owner, context.repo.repo, version);

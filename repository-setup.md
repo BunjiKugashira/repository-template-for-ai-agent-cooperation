@@ -34,8 +34,9 @@ Template repository** and publish the template first.
    created from a template have unrelated histories. Select **Create repository
    from template**.
 3. Check the new repository's default branch under **Settings > General** and
-   choose the branch that should receive protected changes. The steps below
-   refer to that branch; do not assume it is named `main`.
+   choose the branch that should receive ordinary protected changes. Releases
+   are published from `main`, even if the default branch is different. Ensure
+   `main` exists and is protected before introducing the release workflow.
 4. Clone the new repository, substituting its owner and name:
 
    ```sh
@@ -123,35 +124,41 @@ Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
 test discovery, install the recommended Node.js testing extension and use
 Node.js 19 or later for the extension; Node.js 24 is recommended. These tests
 run in the required `project-tests` check alongside any application tests.
-Run the ruleset tests with `node --test .github/rulesets/rulesets.test.cjs`.
+Run the release and ruleset tests with
+`node --test .github/release/release.test.cjs .github/rulesets/rulesets.test.cjs`.
 
 For projects using Docker, follow the
 [Docker setup guide](templates/docker-setup.md) to adapt the optional
 templates and require both Docker build checks. Projects without Docker do
 not need these workflows.
 
-## Configure Release Please
+## Configure releases from main
 
-The included Release Please workflow creates or updates a release pull request
-from releasable Conventional Commits on the default branch. The pull request
-updates the npm version, lockfile, release manifest, and changelog. After it is
-merged, a subsequent workflow run creates a GitHub tag and release. It does
-not publish the private npm package.
+Every merge into `main` publishes a GitHub release and a `v<version>` tag for
+the merged commit, with GitHub-generated release notes. The workflow does not
+publish the private npm package or create a release pull request.
 
-The initial version is `0.1.0`. Before the first release, a new project may
-choose another starting version: use `npm version <version> --no-git-tag-version`
-and update the root entry in `.release-please-manifest.json` to match. Do not
-manually change the manifest after Release Please has made releases.
-The `version` in the root `package.json` is the source of truth, including for
-any application version shown in the UI; see the
-[versioning guideline](contribution-guidelines/versioning.md).
+The root `package.json` version is the source of truth; see the
+[versioning guideline](contribution-guidelines/versioning.md). Before merging
+a pull request into `main`, update it to a new, unused semantic version and
+commit the matching lockfile. For example, on a working branch:
 
-Before the first merge to the default branch, a repository administrator must:
+```sh
+npm version patch --no-git-tag-version
+```
+
+Choose the version appropriate to the change. The required `project-tests`
+check rejects an unchanged version, an inconsistent lockfile, and an existing
+release tag. On the first pull request to a `main` branch without a package,
+the existing project version can be used if its tag does not exist. Changes
+targeting other branches do not require a version change. Keep the development
+branch's version in sync with `main` through a pull request.
+
+Before the first merge to `main`, a repository administrator must:
 
 1. [Register a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
-   and give it repository permissions **Contents: read and write**,
-   **Issues: read and write**, and **Pull requests: read and write**. Disable
-   the webhook if it is not needed.
+   with repository permission **Contents: read and write**. Disable the
+   webhook if it is not needed.
 2. Install the app on the new repository. Do not grant it permission to bypass
    branch protection. Restrict its installation to the intended repositories.
 3. Generate an app private key. Under **Settings > Secrets and variables >
@@ -160,21 +167,16 @@ Before the first merge to the default branch, a repository administrator must:
    `RELEASE_APP_PRIVATE_KEY`. The administrator must handle the key directly;
    never share it with an AI agent or commit it.
 
-The workflow creates a short-lived installation token for this repository.
-An app token allows the generated release pull request to trigger the required
-checks; the default `GITHUB_TOKEN` generally does not trigger workflows for
-events it creates. If configuration was completed after a push, run **Release
-Please** manually from the Actions tab on the default branch. Missing or
-incorrect app configuration causes the workflow to fail rather than silently
-skip versioning.
+The workflow uses a short-lived app installation token so the resulting
+release can trigger other workflows, such as Docker image publication.
+Missing or incorrect app configuration causes the workflow to fail. If
+publication fails, rerun the failed workflow for the original commit after
+correcting the problem; an existing tag must point to that same commit.
+The workflow does not overwrite a tag pointing elsewhere.
 
-Check that a releasable change creates a release pull request, that its
-required checks run, and that merging it creates a tag and GitHub release.
-The existing test check covers repository automation; add application tests
-when the project introduces an application.
-See the
-[Release Please action documentation](https://github.com/googleapis/release-please-action#github-credentials)
-for credential and workflow details.
+Verify that an unchanged or already tagged version blocks a pull request to
+`main`, and that its merge creates the expected tag and GitHub release. Protect
+`main` and verify the required checks before relying on this release process.
 
 ## Make the required checks available
 
