@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { healthResponseSchema } from "../lib/health-response";
+import { checkDatabase } from "./database-action";
 
 /**
  * Renders the project starter page.
@@ -13,12 +14,12 @@ export default function Home() {
   const [message, setMessage] = useState("");
   const [checking, setChecking] = useState(false);
 
-  async function checkDatabase() {
+  async function handleCheckDatabase() {
     setChecking(true);
     setMessage("");
     try {
-      const response = await fetch("/api/health", { cache: "no-store" });
-      if (!response.ok || !healthResponseSchema.safeParse(await response.json()).success) {
+      const response = await checkDatabase();
+      if (!healthResponseSchema.safeParse(response).success) {
         setMessage("Database check failed.");
         return;
       }
@@ -37,7 +38,7 @@ export default function Home() {
       <button
         className="w-fit rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50"
         disabled={checking}
-        onClick={checkDatabase}
+        onClick={handleCheckDatabase}
         type="button"
       >
         {checking ? "Checking..." : "Check database"}

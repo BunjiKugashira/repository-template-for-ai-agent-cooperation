@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { checkDatabaseHealth } from "../../../lib/database-health";
-import { GET } from "./route";
+import { checkDatabaseHealth } from "../lib/database-health";
+import { checkDatabase } from "./database-action";
 
-vi.mock("../../../lib/database-health", () => ({
+vi.mock("../lib/database-health", () => ({
   checkDatabaseHealth: vi.fn(),
 }));
 
-describe("GET /api/health", () => {
+describe("database server function", () => {
   beforeEach(() => {
     vi.resetAllMocks();
   });
@@ -15,22 +15,16 @@ describe("GET /api/health", () => {
   it("reports success when the database query succeeds", async () => {
     vi.mocked(checkDatabaseHealth).mockResolvedValue();
 
-    const response = await GET();
-
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ status: "ok" });
+    await expect(checkDatabase()).resolves.toEqual({ status: "ok" });
     expect(checkDatabaseHealth).toHaveBeenCalledOnce();
   });
 
-  it("returns an explicit failure without exposing database errors", async () => {
+  it("reports and logs failure without exposing database errors", async () => {
     vi.mocked(checkDatabaseHealth).mockRejectedValue(new Error("internal details"));
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
 
     try {
-      const response = await GET();
-
-      expect(response.status).toBe(503);
-      expect(await response.json()).toEqual({ error: "Database unavailable" });
+      await expect(checkDatabase()).resolves.toEqual({ status: "unavailable" });
       expect(log).toHaveBeenCalled();
       expect(JSON.stringify(log.mock.calls)).not.toContain("internal details");
     } finally {

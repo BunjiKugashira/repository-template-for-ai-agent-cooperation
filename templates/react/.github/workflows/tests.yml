@@ -51,6 +51,7 @@ jobs:
             await assertTagUnused(github, context.repo.owner, context.repo.repo, version);
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
       - name: Check the running application and database
         run: |
           npm run start -- -p 3000 > /tmp/next-start.log 2>&1 &
@@ -66,6 +67,17 @@ jobs:
             fi
             sleep 1
           done
-          curl -fsS http://localhost:3000/ -o /tmp/react-start-page.html
-          grep -q 'Project starter' /tmp/react-start-page.html
-          curl -fsS http://localhost:3000/api/health | grep -Fx '{"status":"ok"}'
+          node --input-type=module <<'NODE'
+          import { chromium, expect } from "@playwright/test";
+
+          const browser = await chromium.launch();
+          try {
+            const page = await browser.newPage();
+            await page.goto("http://localhost:3000/");
+            await page.waitForLoadState("networkidle");
+            await page.getByRole("button", { name: "Check database" }).click();
+            await expect(page.getByText("Database is available.")).toBeVisible();
+          } finally {
+            await browser.close();
+          }
+          NODE
