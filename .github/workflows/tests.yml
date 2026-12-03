@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - run: npm ci
+      - run: node --test .github/workflows/commitlint.test.cjs
       - run: npm run test:pr-changelog
       - run: node --test .github/release/release.test.cjs
       - run: node --test .github/rulesets/rulesets.test.cjs
