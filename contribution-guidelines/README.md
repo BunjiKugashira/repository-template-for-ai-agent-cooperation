@@ -21,4 +21,4 @@ clearly separated from the other contribution rules.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../README.md)
+- [Project README](../.github/README.md)

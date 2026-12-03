@@ -18,4 +18,4 @@ be clearly separated.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../../README.md)
+- [Project README](../README.md)

@@ -1,7 +1,7 @@
 # Setting Up Docker
 
 Use these templates only for projects that use Docker. Return to the
-[template overview](README.md) or the [project root](../README.md).
+[template overview](README.md) or the [project overview](../.github/README.md).
 
 1. Review existing destination files first; overwrite them only when necessary
    for the template. From the project root, copy the template contents,

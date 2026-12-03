@@ -1,7 +1,7 @@
-# Repository Template for Collaboration with AI Agents
+# Repository Root
 
-This repository provides a foundation for new repositories. It supports
-readable code and collaboration between developers and AI agents.
+This area contains the repository-wide material and establishes its
+top-level boundaries.
 
 ## What belongs here?
 
@@ -17,6 +17,10 @@ the template or collaboration on it.
 
 When content forms a distinct domain or organizational area that must be
 clearly separated from the other content.
+
+## Navigation
+
+- [Project README](.github/README.md)
 
 ## Repository areas
 
