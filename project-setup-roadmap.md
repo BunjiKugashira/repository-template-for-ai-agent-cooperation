@@ -36,6 +36,7 @@ Return to the [project overview](README.md).
       versioning, and release process.
 - [ ] Configure a CI build that creates and checks the expected artifacts.
 - [ ] Configure a release pipeline for the project's chosen release trigger
-      and destination, using appropriate permissions and secret management.
+      and destination, using appropriate permissions and following the
+      [secrets guideline](contribution-guidelines/secrets.md).
 - [ ] Verify the build and release process, including failure handling, before
       relying on it for a release.
