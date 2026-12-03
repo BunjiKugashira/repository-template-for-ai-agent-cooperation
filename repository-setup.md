@@ -1,0 +1,234 @@
+# Setting Up a New GitHub Repository
+
+This guide covers creating a project from this template, installing the local
+commit checks, and protecting the default branch. The
+[contribution guidelines](contribution-guidelines/) apply to the new project.
+Use the [project setup roadmap](project-setup-roadmap.md) to track the
+remaining setup work. Return to the [project overview](README.md).
+
+## Prerequisites
+
+- Access to this template and permission to create a repository in the chosen
+  personal account or organization.
+- Administrator access to the new repository to configure its settings.
+- Git, the GitHub CLI, and Node.js 18 or later with npm.
+- A GitHub plan and repository visibility that support the desired branch
+  protection features. Organization policies can also restrict settings.
+
+Commitlint is limited to version 19 because version 20 currently resolves
+dependencies requiring Node.js 20, and version 21 requires Node.js 22.12 or
+later. This base template supports Node.js 18. Revisit this constraint when
+the minimum Node.js version or Commitlint's dependencies change.
+
+The template's files must be present on its default branch, and the repository
+must be marked as a template on GitHub. If **Use this template** is not
+available, ask a template administrator to enable **Settings > General >
+Template repository** and publish the template first.
+
+## Create and prepare the repository
+
+1. On the template's GitHub page, select **Use this template > Create a new
+   repository**.
+2. Select the owner, enter a repository name and optional description, and
+   choose the visibility. Leave **Include all branches** unchecked: branches
+   created from a template have unrelated histories. Select **Create repository
+   from template**.
+3. Check the new repository's default branch under **Settings > General** and
+   choose the branch that should receive protected changes. The steps below
+   refer to that branch; do not assume it is named `main`.
+4. Clone the new repository, substituting its owner and name:
+
+   ```sh
+   gh repo clone OWNER/REPOSITORY
+   cd REPOSITORY
+   npm ci
+   ```
+
+   `npm ci` installs the dependencies and configures the local commit-message
+   hook. Each contributor must run it after cloning.
+5. Adapt the project description and directory boundaries to the new project.
+   Record the application language or languages in the project documentation
+   when the project has an application. Configure its Visual Studio Code
+   launch configuration when the application is introduced, and configure
+   Testing tab integration when tests are added. Review the license and any
+   other project-specific settings before publishing.
+6. Create a descriptively named working branch with a suitable prefix, stage
+   the setup changes, and commit them using a Conventional Commit message.
+   Never commit directly on `develop`, `master`, or `main`. For example:
+
+   ```sh
+   git switch -c chore/repository-setup
+   # Stage the intended setup changes.
+   git commit -m "chore: configure repository"
+   git push -u origin chore/repository-setup
+   ```
+
+   Open a pull request targeting the default branch. Do not merge it yet.
+
+When setting up the project linter, configure it to enforce the
+[code organization guideline](contribution-guidelines/code-organization.md)
+and a maximum function complexity wherever the language and tooling support
+them. Follow the
+[deviation guideline](contribution-guidelines/deviations.md) for necessary
+exceptions.
+
+## Pull request changelogs
+
+Once the changelog workflow and its supporting code are on the default
+branch, it adds a `Changelog` section to pull request descriptions and refreshes
+it when a pull request is opened, reopened, updated with commits, or edited.
+Each entry is a commit subject, including maintenance commits; it is not an
+AI-generated summary or the release changelog. GitHub App-created release
+pull requests are handled in the same way.
+
+The text between `<!-- pr-changelog:start -->` and
+`<!-- pr-changelog:end -->` is managed automatically. Keep manual descriptions
+outside those markers. If the markers are incomplete, duplicated, or reversed,
+the workflow fails rather than replacing content. Fix the markers or remove
+both and rerun the workflow. The workflow can also be started manually with a
+pull request number to update an existing pull request or retry a failed run.
+It reads the current description immediately before updating it, but a
+simultaneous manual edit can still be overwritten; avoid editing while the
+workflow is running. Base-branch changes alone do not trigger an update.
+Events created by another workflow's `GITHUB_TOKEN` may not trigger this
+workflow; use a GitHub App token for such automation or run it manually.
+
+The workflow uses the GitHub-provided token with pull request write access and
+checks out only the trusted default branch, never pull request code. Keep the
+workflow and its dependencies on the default branch trusted. The test
+workflow runs on pull request code with read-only permissions. Verify the
+changelog workflow in GitHub with a pull request and another commit after
+setup, including a fork if the project accepts fork contributions.
+Organization policies may restrict workflows or token permissions.
+
+Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
+test discovery, install the recommended Node.js testing extension and use
+Node.js 19 or later for the extension; Node.js 24 is recommended. These tests
+run in the required `project-tests` check alongside any application tests.
+
+For projects using Docker, follow the
+[Docker setup guide](templates/docker-setup.md) to adapt the optional
+templates and require both Docker build checks. Projects without Docker do
+not need these workflows.
+
+## Configure Release Please
+
+The included Release Please workflow creates or updates a release pull request
+from releasable Conventional Commits on the default branch. The pull request
+updates the npm version, lockfile, release manifest, and changelog. After it is
+merged, a subsequent workflow run creates a GitHub tag and release. It does
+not publish the private npm package.
+
+The initial version is `0.1.0`. Before the first release, a new project may
+choose another starting version: use `npm version <version> --no-git-tag-version`
+and update the root entry in `.release-please-manifest.json` to match. Do not
+manually change the manifest after Release Please has made releases.
+The `version` in the root `package.json` is the source of truth, including for
+any application version shown in the UI; see the
+[versioning guideline](contribution-guidelines/versioning.md).
+
+Before the first merge to the default branch, a repository administrator must:
+
+1. [Register a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
+   and give it repository permissions **Contents: read and write**,
+   **Issues: read and write**, and **Pull requests: read and write**. Disable
+   the webhook if it is not needed.
+2. Install the app on the new repository. Do not grant it permission to bypass
+   branch protection. Restrict its installation to the intended repositories.
+3. Generate an app private key. Under **Settings > Secrets and variables >
+   Actions**, add the app's client ID as the repository variable
+   `RELEASE_APP_CLIENT_ID` and its private key as the repository secret
+   `RELEASE_APP_PRIVATE_KEY`. The administrator must handle the key directly;
+   never share it with an AI agent or commit it.
+
+The workflow creates a short-lived installation token for this repository.
+An app token allows the generated release pull request to trigger the required
+checks; the default `GITHUB_TOKEN` generally does not trigger workflows for
+events it creates. If configuration was completed after a push, run **Release
+Please** manually from the Actions tab on the default branch. Missing or
+incorrect app configuration causes the workflow to fail rather than silently
+skip versioning.
+
+Check that a releasable change creates a release pull request, that its
+required checks run, and that merging it creates a tag and GitHub release.
+The existing test check covers repository automation; add application tests
+when the project introduces an application.
+See the
+[Release Please action documentation](https://github.com/googleapis/release-please-action#github-credentials)
+for credential and workflow details.
+
+## Make the required checks available
+
+1. Ensure GitHub Actions is enabled in **Settings > Actions > General** and
+   that the included workflow is permitted by any organization policies.
+2. On the setup pull request, wait for the **Commit messages** workflow's
+   `commitlint` job and the **Tests** workflow's `project-tests` job to finish
+   successfully. If either does not run, inspect the Actions logs and
+   repository or organization Actions settings.
+3. The test job initially runs the repository automation tests. When introducing
+   application tests, add them before merging, preserving the existing tests,
+   job name, and required check. Follow
+   the [continuous integration guideline](contribution-guidelines/continuous-integration.md).
+4. If a check is not yet available when configuring branch protection, wait
+   for its run to complete, then refresh the settings page. The job must have
+   run before GitHub can offer it as a required check.
+
+## Protect the default branch
+
+The following uses a classic branch protection rule. See
+[GitHub's branch protection documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
+for current options and availability.
+
+1. Open **Settings > Branches > Add classic branch protection rule**.
+2. Enter the exact name of the default branch under **Branch name pattern**.
+3. Enable **Require a pull request before merging** so direct pushes cannot
+   bypass the pull-request check. Configure required approvals according to the
+   project's review process.
+4. Enable **Require status checks to pass before merging**. Search for and
+   select the `commitlint` check from the **Commit messages** workflow and
+   `project-tests` from the **Tests** workflow. Where offered, select GitHub
+   Actions as the expected source for each check.
+5. Enable **Do not allow bypassing the above settings**. Do not grant bypass
+   permissions for this rule. Leave force pushes and branch deletion disabled.
+6. Save the rule. Repeat for `develop`, `master`, and `main` if they exist,
+   and for any other branch that must receive only checked changes.
+
+Under **Settings > General > Pull Requests**, enable **Allow rebase merging**
+and disable merge commits and squash merging. Rebase merging carries the
+checked commit messages onto the protected branch; the workflow checks pull
+request commits, not the new message GitHub creates for a merge or squash
+commit.
+
+## Verify the setup
+
+1. Confirm the rule targets the intended default branch and lists `commitlint`
+   and `project-tests` as required checks. Confirm pull
+   requests cannot merge until the required checks succeed and any configured
+   review requirements are met.
+2. Test the local checker with a valid and an invalid message:
+
+   ```sh
+   printf 'feat: add feature\n' | npx --no-install commitlint
+   printf 'invalid message\n' | npx --no-install commitlint
+   ```
+
+   The first command must succeed and the second must report an error.
+3. Before merging the setup pull request, verify that a direct push to the
+   protected branch is rejected. Use an approved, disposable test commit: if
+   the push unexpectedly succeeds, it will become part of the branch history.
+   Stop and correct the protection before proceeding.
+4. To test the server-side failure path, open a separate test pull request with
+   an invalid commit message, confirm `commitlint` fails and merging is
+   blocked, then close the test pull request without merging it.
+5. Once the setup pull request passes all requirements, merge it using **Rebase
+   and merge**.
+
+When application tests are added, also verify on an unmerged
+pull request that a failing test blocks merging and that the required test
+check succeeds after the failure is corrected.
+
+The local hook can be bypassed and the workflow runs on pull requests, not on
+every push to every branch. Branch protection enforces the check only for its
+target branches. Protect each branch that needs this guarantee and avoid
+bypass permissions. GitHub's initial commit created from a template predates
+these checks; they do not retroactively validate existing history.
