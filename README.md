@@ -34,7 +34,16 @@ shared rules for contributors.
 Optional [project templates](templates/README.md) include a
 [Docker starting point](templates/docker/) and its
 [GitHub integration](templates/docker/.github/), including
-[workflow templates](templates/docker/.github/workflows/).
+[workflow templates](templates/docker/.github/workflows/). The
+[React starting point](templates/react/) includes an
+[application area](templates/react/src/) with a
+[user interface](templates/react/src/app/), an [API](templates/react/src/app/api/)
+and its [database health endpoint](templates/react/src/app/api/health/), plus
+[shared application logic](templates/react/src/lib/). Its
+[database area](templates/react/prisma/) and
+[GitHub integration](templates/react/.github/) with
+[workflow templates](templates/react/.github/workflows/) complete the starting
+point.
 
 For a new project, follow the [repository setup guide](repository-setup.md)
 and track remaining work in the [project setup roadmap](project-setup-roadmap.md).

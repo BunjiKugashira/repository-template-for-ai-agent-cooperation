@@ -26,6 +26,15 @@ The [Docker templates](docker/) support projects that use containers;
 their [GitHub integration](docker/.github/) includes
 [workflow templates](docker/.github/workflows/).
 
+The [React template](react/) provides a full-stack application starting point.
+Its [application area](react/src/) contains the [user interface](react/src/app/),
+the [API area](react/src/app/api/), its
+[database health endpoint](react/src/app/api/health/), and
+[shared application logic](react/src/lib/). The
+[database area](react/prisma/) describes the data model. Its
+[GitHub integration](react/.github/) contains
+[workflow templates](react/.github/workflows/).
+
 ## Copying templates
 
 Templates must be prepared for copying into a project without overwriting
@@ -41,3 +50,9 @@ settings. Create a subdirectory when a distinct responsibility requires
 separation.
 
 The [Docker setup guide](docker-setup.md) is kept outside the copied directory.
+
+The React template and its subdirectories also omit directory descriptions so
+they do not overwrite existing project descriptions. The template contains
+application, database, test, and CI starting points, not project-specific
+business features. Separate distinct responsibilities into subdirectories.
+The [React setup guide](react-setup.md) is kept outside the copied directory.

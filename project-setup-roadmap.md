@@ -7,6 +7,9 @@ Return to the [project overview](README.md).
 
 ## Test framework and pipeline
 
+- [ ] If the project uses React, consider the
+      [React template](templates/react-setup.md) for its application and test
+      setup.
 - [ ] Choose and configure a test framework for the project's language.
 - [ ] Add unit and integration tests following the
       [test-driven development guideline](contribution-guidelines/test-driven-development.md)
