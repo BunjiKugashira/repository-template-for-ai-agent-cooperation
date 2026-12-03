@@ -40,8 +40,7 @@ Optional [project templates](templates/README.md) include a
 [workflow templates](templates/docker/.github/workflows/). The
 [React starting point](templates/react/) includes an
 [application area](templates/react/src/) with a
-[user interface](templates/react/src/app/), an [API](templates/react/src/app/api/)
-and its [database health endpoint](templates/react/src/app/api/health/), plus
+[user interface and server functionality](templates/react/src/app/), plus
 [shared application logic](templates/react/src/lib/). Its
 [database area](templates/react/prisma/) and
 [GitHub integration](templates/react/.github/) with

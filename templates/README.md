@@ -28,9 +28,7 @@ their [GitHub integration](docker/.github/) includes
 
 The [React template](react/) provides a full-stack application starting point.
 Its [application area](react/src/) contains the [user interface](react/src/app/),
-the [API area](react/src/app/api/), its
-[database health endpoint](react/src/app/api/health/), and
-[shared application logic](react/src/lib/). The
+server functionality, and [shared application logic](react/src/lib/). The
 [database area](react/prisma/) describes the data model. Its
 [GitHub integration](react/.github/) contains
 [workflow templates](react/.github/workflows/).
