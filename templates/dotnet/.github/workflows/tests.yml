@@ -34,6 +34,7 @@ jobs:
         with:
           dotnet-version: "11.0.x"
       - run: npm run test:pr-changelog
+      - run: node --test .github/rulesets/rulesets.test.cjs
       - run: dotnet restore Project.slnx
       - run: dotnet format Project.slnx --verify-no-changes --no-restore
       - run: dotnet build Project.slnx --no-restore --warnaserror

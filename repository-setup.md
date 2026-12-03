@@ -105,6 +105,7 @@ Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
 test discovery, install the recommended Node.js testing extension and use
 Node.js 19 or later for the extension; Node.js 24 is recommended. These tests
 run in the required `project-tests` check alongside any application tests.
+Run the ruleset tests with `node --test .github/rulesets/rulesets.test.cjs`.
 
 For projects using Docker, follow the
 [Docker setup guide](templates/docker-setup.md) to adapt the optional
@@ -175,34 +176,39 @@ for credential and workflow details.
 
 ## Protect the default branch
 
-The following uses a classic branch protection rule. See
-[GitHub's branch protection documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
-for current options and availability.
+Import both [develop](.github/rulesets/develop.json) and
+[master/main](.github/rulesets/master-and-main.json) rulesets from
+**Settings > Rules > Rulesets > New ruleset > Import a ruleset**. Review each
+import and select **Create**. They also apply if a named branch is created
+later. Adapt the targets if the project uses another protected default branch.
+See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository#importing-a-ruleset)
+for availability and current instructions.
 
-1. Open **Settings > Branches > Add classic branch protection rule**.
-2. Enter the exact name of the default branch under **Branch name pattern**.
-3. Enable **Require a pull request before merging** so direct pushes cannot
-   bypass the pull-request check. Configure required approvals according to the
-   project's review process.
-4. Enable **Require status checks to pass before merging**. Search for and
-   select the `commitlint` check from the **Commit messages** workflow and
-   `project-tests` from the **Tests** workflow. Where offered, select GitHub
-   Actions as the expected source for each check.
-5. Enable **Do not allow bypassing the above settings**. Do not grant bypass
-   permissions for this rule. Leave force pushes and branch deletion disabled.
-6. Save the rule. Repeat for `develop`, `master`, and `main` if they exist,
-   and for any other branch that must receive only checked changes.
+The rulesets require a pull request, the `commitlint` and `project-tests`
+checks from GitHub Actions, an up-to-date branch, and rebase merging. They
+block force pushes and branch deletion, and contain no bypass actors. They do
+not require review approval; configure approvals according to the project's
+review process. Under **Settings > General > Pull Requests**, enable **Allow
+rebase merging**. Rebase merging carries the checked commit messages onto the
+protected branch.
 
-Under **Settings > General > Pull Requests**, enable **Allow rebase merging**
-and disable merge commits and squash merging. Rebase merging carries the
-checked commit messages onto the protected branch; the workflow checks pull
-request commits, not the new message GitHub creates for a merge or squash
-commit.
+GitHub requires explicitly named checks; add any new required CI checks to
+both rulesets. GitHub may consider skipped or neutral checks successful, so
+do not skip required jobs. Adapt the GitHub Actions integration ID if using a
+different GitHub installation, and verify the check names and sources after
+import. Classic branch protection and organization rulesets can impose
+additional restrictions.
+
+Rulesets reject direct remote updates; they cannot prevent local commits or
+verify that a working branch's name is meaningful. Contributors must still
+follow the [commit guideline](contribution-guidelines/commits.md). A repository
+administrator can change or disable rulesets, so protect ruleset management
+permissions.
 
 ## Verify the setup
 
-1. Confirm the rule targets the intended default branch and lists `commitlint`
-   and `project-tests` as required checks. Confirm pull
+1. Confirm the rulesets target the intended branches, have no bypass actors,
+   and list `commitlint` and `project-tests` as required checks. Confirm pull
    requests cannot merge until the required checks succeed and any configured
    review requirements are met.
 2. Test the local checker with a valid and an invalid message:
@@ -228,7 +234,7 @@ pull request that a failing test blocks merging and that the required test
 check succeeds after the failure is corrected.
 
 The local hook can be bypassed and the workflow runs on pull requests, not on
-every push to every branch. Branch protection enforces the check only for its
-target branches. Protect each branch that needs this guarantee and avoid
+every push to every branch. Rulesets enforce the checks only for their target
+branches. Protect each branch that needs this guarantee and avoid
 bypass permissions. GitHub's initial commit created from a template predates
 these checks; they do not retroactively validate existing history.
