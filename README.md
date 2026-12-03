@@ -22,6 +22,9 @@ clearly separated from the other content.
 
 Local contribution checks are organized under [commit hooks](.husky/README.md).
 
+The [Visual Studio Code integration](.vscode/README.md) supports a shared
+editor setup.
+
 The [GitHub integration](.github/README.md) includes
 [workflows](.github/workflows/README.md) for automated repository checks.
 
