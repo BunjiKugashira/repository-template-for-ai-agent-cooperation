@@ -1,10 +1,12 @@
 # Release Automation
 
-This area contains automation that publishes project releases.
+This area contains automation that manages project versions and publishes
+project releases.
 
 ## What belongs here?
 
-Logic and tests for validating release versions and publishing releases.
+Logic and tests for calculating and validating project versions and publishing
+releases.
 
 ## What does not belong here?
 
@@ -18,4 +20,4 @@ be clearly separated.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../../README.md)
+- [Project README](../README.md)

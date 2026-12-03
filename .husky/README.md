@@ -21,4 +21,4 @@ needs to be clearly separated from the other hooks.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../README.md)
+- [Project README](../.github/README.md)

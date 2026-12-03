@@ -17,4 +17,4 @@ When a distinct repository policy needs its own clearly separated area.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../../README.md)
+- [Project README](../README.md)

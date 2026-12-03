@@ -22,9 +22,20 @@ test("requires pull requests without blocking their merge", () => {
     assert.ok(Array.isArray(ruleset.rules), file);
     const pullRequest = ruleset.rules.find((rule) => rule.type === "pull_request");
     assert.ok(pullRequest, file);
-    assert.deepEqual(pullRequest.parameters.allowed_merge_methods, ["rebase"], file);
     assert.equal(ruleset.rules.some((rule) => rule.type === "update"), false, file);
   }
+});
+
+test("allows merge commits and rebases into develop", () => {
+  const pullRequest = rulesets[0].ruleset.rules.find((rule) => rule.type === "pull_request");
+  assert.ok(pullRequest);
+  assert.deepEqual(pullRequest.parameters.allowed_merge_methods, ["merge", "rebase"]);
+});
+
+test("requires merge commits into master and main", () => {
+  const pullRequest = rulesets[1].ruleset.rules.find((rule) => rule.type === "pull_request");
+  assert.ok(pullRequest);
+  assert.deepEqual(pullRequest.parameters.allowed_merge_methods, ["merge"]);
 });
 
 test("requires the current GitHub Actions checks", () => {

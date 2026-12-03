@@ -4,7 +4,7 @@ This guide covers creating a project from this template, installing the local
 commit checks, and protecting the default branch. The
 [contribution guidelines](contribution-guidelines/) apply to the new project.
 Use the [project setup roadmap](project-setup-roadmap.md) to track the
-remaining setup work. Return to the [project overview](README.md).
+remaining setup work. Return to the [project overview](.github/README.md).
 
 ## Prerequisites
 
@@ -90,9 +90,13 @@ workflow is running. Base-branch changes alone do not trigger an update.
 Events created by another workflow's `GITHUB_TOKEN` may not trigger this
 workflow; use a GitHub App token for such automation or run it manually.
 
-The workflow uses the GitHub-provided token with pull request write access and
-checks out only the trusted default branch, never pull request code. Keep the
-workflow and its dependencies on the default branch trusted. The test
+The workflow uses the GitHub-provided token with pull request write access for
+the changelog. For version updates it uses a read-only GitHub-provided token
+and a separate GitHub App token with contents write access. It checks out only
+the trusted default branch, never pull request code. It reads pull request
+files as data and installs trusted default-branch dependencies with lifecycle
+scripts disabled. Keep the workflow, its dependencies, and the default branch
+trusted. The test
 workflow runs on pull request code with read-only permissions. Verify the
 changelog workflow in GitHub with a pull request and another commit after
 setup, including a fork if the project accepts fork contributions.
@@ -119,35 +123,68 @@ and [security guidance](https://docs.github.com/en/actions/reference/security/se
 Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
 test discovery, install the recommended Node.js testing extension. These tests
 run in the required `project-tests` check alongside any application tests.
-Run the release and ruleset tests with
-`node --test .github/release/release.test.cjs .github/rulesets/rulesets.test.cjs`.
+Run the release, version, and ruleset tests with
+`node --test .github/release/release.test.cjs .github/release/version.test.cjs .github/rulesets/rulesets.test.cjs`.
 
 For projects using Docker, follow the
 [Docker setup guide](templates/docker-setup.md) to adapt the optional
 templates and require both Docker build checks. Projects without Docker do
 not need these workflows.
 
-## Configure releases from main
+## Configure develop versions and main releases
 
 Every merge into `main` publishes a GitHub release and a `v<version>` tag for
 the merged commit, with GitHub-generated release notes. The workflow does not
 publish the private npm package or create a release pull request.
 
 The root `package.json` version is the source of truth; see the
-[versioning guideline](contribution-guidelines/versioning.md). Before merging
-a pull request into `main`, update it to a new, unused semantic version and
-commit the matching lockfile. For example, on a working branch:
+[versioning guideline](contribution-guidelines/versioning.md). For a pull
+request into `develop`, the automation calculates the next version from the
+current `develop` version and all non-merge commits in the pull request:
+breaking changes take precedence and increment the major version; otherwise
+features increment the minor version; all other changes increment the patch
+version. Semantic version increments also handle prereleases according to the
+`semver` package. The bot commits matching package and lockfile versions to
+the pull request's working branch. It does not create a release. The required
+`project-tests` check rejects an incorrect version or inconsistent lockfile.
+
+The version is recalculated when the pull request is opened, reopened, edited,
+or receives commits. An already correct version does not generate another
+commit. A `develop` update alone does not trigger recalculation: update the
+working branch from `develop` when required, then wait for the automation and
+checks. Resolve any version-file merge conflicts on the working branch first.
+If a race or API error makes the update fail, rerun the failed workflow.
+Its app-generated commit triggers fresh pull request checks.
+
+The bot never writes to forks or to `develop`, `main`, or `master`. For a fork,
+the contributor must update both version fields in the root package lockfile
+and the package version manually to the value reported by `project-tests`.
+The version-update job reports an error for a fork, even when the contributor
+has updated the version manually; the required checks still validate it.
+For changes originating on a protected branch, create a working branch and
+merge the protected branch into it, then use that branch for the pull request.
+The app must not bypass branch protection. Other protected branches are also
+subject to their configured rules.
+
+The automation runs from the trusted default branch, which must contain the
+workflow, its code, and its dependencies. When introducing it, it cannot
+update its own pull request until that default branch already contains it.
+If `develop` is not the default branch, it becomes active only after the
+change also reaches the default branch. Set the introductory pull request's
+version manually according to its commits and update the lockfile before
+merging. For example, for a feature with no breaking changes:
 
 ```sh
-npm version patch --no-git-tag-version
+npm version minor --no-git-tag-version
 ```
 
-Choose the version appropriate to the change. The required `project-tests`
-check rejects an unchanged version, an inconsistent lockfile, and an existing
-release tag. On the first pull request to a `main` branch without a package,
-the existing project version can be used if its tag does not exist. Changes
-targeting other branches do not require a version change. Keep the development
-branch's version in sync with `main` through a pull request.
+For pull requests into `main`, the required `project-tests` check rejects an
+unchanged version, an inconsistent lockfile, and an existing release tag.
+On the first pull request to a `main` branch without a package, the existing
+project version can be used if its tag does not exist. Keep the development
+branch's version in sync with `main` through a pull request using a merge
+commit, so the shared branch history is preserved. Changes targeting other
+branches do not require a version increment.
 
 Before the first merge to `main`, a repository administrator must:
 
@@ -169,9 +206,13 @@ publication fails, rerun the failed workflow for the original commit after
 correcting the problem; an existing tag must point to that same commit.
 The workflow does not overwrite a tag pointing elsewhere.
 
-Verify that an unchanged or already tagged version blocks a pull request to
-`main`, and that its merge creates the expected tag and GitHub release. Protect
-`main` and verify the required checks before relying on this release process.
+Verify that an ordinary pull request into `develop` receives the expected
+version commit and fresh checks, and that concurrent or stale pull requests
+cannot merge with the wrong version. If accepting forks, verify the manual
+fork flow. Verify that an unchanged or already tagged version blocks a pull
+request to `main`, and that its merge creates the expected tag and GitHub
+release. Protect both branches and verify the required checks before relying
+on this process.
 
 ## Make the required checks available
 
@@ -199,13 +240,26 @@ later. Adapt the targets if the project uses another protected default branch.
 See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository#importing-a-ruleset)
 for availability and current instructions.
 
+For an existing repository, update the corresponding active rulesets instead
+of leaving older overlapping rulesets in force. GitHub applies all applicable
+rulesets, so conflicting merge-method restrictions can block pull requests.
+
 The rulesets require a pull request, the `commitlint` and `project-tests`
-checks from GitHub Actions, an up-to-date branch, and rebase merging. They
+checks from GitHub Actions, and an up-to-date branch. `develop` allows merge
+commits and rebase merging; `master` and `main` require merge commits. They
 block force pushes and branch deletion, and contain no bypass actors. They do
 not require review approval; configure approvals according to the project's
-review process. Under **Settings > General > Pull Requests**, enable **Allow
-rebase merging**. Rebase merging carries the checked commit messages onto the
-protected branch.
+review process. Under **Settings > General > Pull Requests**, enable both
+**Allow merge commits** and **Allow rebase merging**.
+
+Use **Create a merge commit** for releases and when bringing `main` back into
+`develop`; rebasing between these branches creates different commit identities
+and breaks their shared ancestry. Rebase remains available for ordinary
+working-branch pull requests into `develop`. Give merge commits a Conventional
+Commit message, as required by the commit guideline; the commit check skips
+merge commits and does not validate their messages. If branch histories have
+already diverged, resolve any conflicts carefully in a working branch and
+merge the reconciliation through a pull request before the next release.
 
 GitHub requires explicitly named checks; add any new required CI checks to
 both rulesets. GitHub may consider skipped or neutral checks successful, so
@@ -241,8 +295,9 @@ permissions.
 4. To test the server-side failure path, open a separate test pull request with
    an invalid commit message, confirm `commitlint` fails and merging is
    blocked, then close the test pull request without merging it.
-5. Once the setup pull request passes all requirements, merge it using **Rebase
-   and merge**.
+5. Once the setup pull request passes all requirements, use **Create a merge
+   commit** for `main` or `master`. For `develop`, use either **Create a merge
+   commit** or **Rebase and merge**.
 
 When application tests are added, also verify on an unmerged
 pull request that a failing test blocks merging and that the required test

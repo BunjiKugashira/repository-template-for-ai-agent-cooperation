@@ -18,7 +18,7 @@ be separated from other optional capabilities.
 ## Navigation
 
 - [Parent directory](../README.md)
-- [Project root](../README.md)
+- [Project README](../.github/README.md)
 
 ## Template areas
 
