@@ -42,7 +42,7 @@ PostgreSQL. Return to the [template overview](README.md) or the
    exercise configuration validation and HTTP responses using a test probe.
    The `project-tests` workflow also runs the application against a disposable
    PostgreSQL service, runs the repository automation tests, and validates
-   release versions for pull requests targeting `main`. Its trust
+   versions for pull requests targeting `develop` or `main`. Its trust
    authentication is for the isolated CI service
    only, not for production. Require that check on protected branches, and
    verify that failed tests, lint, and builds block merging.

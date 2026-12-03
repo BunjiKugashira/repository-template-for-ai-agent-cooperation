@@ -2,6 +2,7 @@
 
 const { execFileSync } = require("node:child_process");
 
+/** Pattern for complete semantic versions, including optional prerelease and build metadata. */
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
 
 /**
@@ -116,4 +117,4 @@ async function findTag(github, owner, repo, version) {
   }
 }
 
-module.exports = { assertTagUnused, checkVersions, publishRelease, readBasePackage };
+module.exports = { SEMVER, assertTagUnused, checkVersions, publishRelease, readBasePackage };

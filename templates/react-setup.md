@@ -109,8 +109,8 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    complexity to 10; domain grouping and declaration ordering still require
    review. The Vitest tests cover the UI and server function with test doubles.
    The copied `project-tests` workflow
-   also runs the repository automation tests, validates release versions for
-   pull requests targeting `main`, and builds and starts the
+   also runs the repository automation tests, validates versions for pull
+   requests targeting `develop` or `main`, and builds and starts the
    application against a disposable PostgreSQL service, checking the database
    interaction through a Chromium browser. It installs Chromium and its system
    dependencies for that check. Its trust authentication is only for

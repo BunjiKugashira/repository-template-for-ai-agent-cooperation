@@ -90,9 +90,13 @@ workflow is running. Base-branch changes alone do not trigger an update.
 Events created by another workflow's `GITHUB_TOKEN` may not trigger this
 workflow; use a GitHub App token for such automation or run it manually.
 
-The workflow uses the GitHub-provided token with pull request write access and
-checks out only the trusted default branch, never pull request code. Keep the
-workflow and its dependencies on the default branch trusted. The test
+The workflow uses the GitHub-provided token with pull request write access for
+the changelog. For version updates it uses a read-only GitHub-provided token
+and a separate GitHub App token with contents write access. It checks out only
+the trusted default branch, never pull request code. It reads pull request
+files as data and installs trusted default-branch dependencies with lifecycle
+scripts disabled. Keep the workflow, its dependencies, and the default branch
+trusted. The test
 workflow runs on pull request code with read-only permissions. Verify the
 changelog workflow in GitHub with a pull request and another commit after
 setup, including a fork if the project accepts fork contributions.
@@ -119,36 +123,68 @@ and [security guidance](https://docs.github.com/en/actions/reference/security/se
 Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
 test discovery, install the recommended Node.js testing extension. These tests
 run in the required `project-tests` check alongside any application tests.
-Run the release and ruleset tests with
-`node --test .github/release/release.test.cjs .github/rulesets/rulesets.test.cjs`.
+Run the release, version, and ruleset tests with
+`node --test .github/release/release.test.cjs .github/release/version.test.cjs .github/rulesets/rulesets.test.cjs`.
 
 For projects using Docker, follow the
 [Docker setup guide](templates/docker-setup.md) to adapt the optional
 templates and require both Docker build checks. Projects without Docker do
 not need these workflows.
 
-## Configure releases from main
+## Configure develop versions and main releases
 
 Every merge into `main` publishes a GitHub release and a `v<version>` tag for
 the merged commit, with GitHub-generated release notes. The workflow does not
 publish the private npm package or create a release pull request.
 
 The root `package.json` version is the source of truth; see the
-[versioning guideline](contribution-guidelines/versioning.md). Before merging
-a pull request into `main`, update it to a new, unused semantic version and
-commit the matching lockfile. For example, on a working branch:
+[versioning guideline](contribution-guidelines/versioning.md). For a pull
+request into `develop`, the automation calculates the next version from the
+current `develop` version and all non-merge commits in the pull request:
+breaking changes take precedence and increment the major version; otherwise
+features increment the minor version; all other changes increment the patch
+version. Semantic version increments also handle prereleases according to the
+`semver` package. The bot commits matching package and lockfile versions to
+the pull request's working branch. It does not create a release. The required
+`project-tests` check rejects an incorrect version or inconsistent lockfile.
+
+The version is recalculated when the pull request is opened, reopened, edited,
+or receives commits. An already correct version does not generate another
+commit. A `develop` update alone does not trigger recalculation: update the
+working branch from `develop` when required, then wait for the automation and
+checks. Resolve any version-file merge conflicts on the working branch first.
+If a race or API error makes the update fail, rerun the failed workflow.
+Its app-generated commit triggers fresh pull request checks.
+
+The bot never writes to forks or to `develop`, `main`, or `master`. For a fork,
+the contributor must update both version fields in the root package lockfile
+and the package version manually to the value reported by `project-tests`.
+The version-update job reports an error for a fork, even when the contributor
+has updated the version manually; the required checks still validate it.
+For changes originating on a protected branch, create a working branch and
+merge the protected branch into it, then use that branch for the pull request.
+The app must not bypass branch protection. Other protected branches are also
+subject to their configured rules.
+
+The automation runs from the trusted default branch, which must contain the
+workflow, its code, and its dependencies. When introducing it, it cannot
+update its own pull request until that default branch already contains it.
+If `develop` is not the default branch, it becomes active only after the
+change also reaches the default branch. Set the introductory pull request's
+version manually according to its commits and update the lockfile before
+merging. For example, for a feature with no breaking changes:
 
 ```sh
-npm version patch --no-git-tag-version
+npm version minor --no-git-tag-version
 ```
 
-Choose the version appropriate to the change. The required `project-tests`
-check rejects an unchanged version, an inconsistent lockfile, and an existing
-release tag. On the first pull request to a `main` branch without a package,
-the existing project version can be used if its tag does not exist. Changes
-targeting other branches do not require a version change. Keep the development
+For pull requests into `main`, the required `project-tests` check rejects an
+unchanged version, an inconsistent lockfile, and an existing release tag.
+On the first pull request to a `main` branch without a package, the existing
+project version can be used if its tag does not exist. Keep the development
 branch's version in sync with `main` through a pull request using a merge
-commit, so the shared branch history is preserved.
+commit, so the shared branch history is preserved. Changes targeting other
+branches do not require a version increment.
 
 Before the first merge to `main`, a repository administrator must:
 
@@ -170,9 +206,13 @@ publication fails, rerun the failed workflow for the original commit after
 correcting the problem; an existing tag must point to that same commit.
 The workflow does not overwrite a tag pointing elsewhere.
 
-Verify that an unchanged or already tagged version blocks a pull request to
-`main`, and that its merge creates the expected tag and GitHub release. Protect
-`main` and verify the required checks before relying on this release process.
+Verify that an ordinary pull request into `develop` receives the expected
+version commit and fresh checks, and that concurrent or stale pull requests
+cannot merge with the wrong version. If accepting forks, verify the manual
+fork flow. Verify that an unchanged or already tagged version blocks a pull
+request to `main`, and that its merge creates the expected tag and GitHub
+release. Protect both branches and verify the required checks before relying
+on this process.
 
 ## Make the required checks available
 
