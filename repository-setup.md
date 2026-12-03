@@ -3,7 +3,8 @@
 This guide covers creating a project from this template, installing the local
 commit checks, and protecting the default branch. The
 [contribution guidelines](contribution-guidelines/) apply to the new project.
-Return to the [project overview](README.md).
+Use the [project setup roadmap](project-setup-roadmap.md) to track the
+remaining setup work. Return to the [project overview](README.md).
 
 ## Prerequisites
 

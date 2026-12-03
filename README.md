@@ -31,4 +31,5 @@ The [GitHub integration](.github/README.md) includes
 The [contribution guidelines](contribution-guidelines/README.md) define the
 shared rules for contributors.
 
-For a new project, follow the [repository setup guide](repository-setup.md).
+For a new project, follow the [repository setup guide](repository-setup.md)
+and track remaining work in the [project setup roadmap](project-setup-roadmap.md).

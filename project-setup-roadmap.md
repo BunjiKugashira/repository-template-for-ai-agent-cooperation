@@ -1,0 +1,36 @@
+# Project Setup Roadmap
+
+Use this checklist when creating a project from the template. Follow the
+[repository setup guide](repository-setup.md) for GitHub configuration and the
+[contribution guidelines](contribution-guidelines/) throughout.
+Return to the [project overview](README.md).
+
+## Test framework and pipeline
+
+- [ ] Choose and configure a test framework for the project's language.
+- [ ] Add project tests and document how to run them locally.
+- [ ] Configure and verify test discovery and execution in the VS Code Testing
+      tab; list any required extensions.
+- [ ] Replace the `project-tests` placeholder with the real test suite before
+      merging the tests, preserving the required check.
+- [ ] Verify that passing tests pass CI and a failing test blocks a pull
+      request from merging.
+
+## Linter and CI
+
+- [ ] Choose and configure a linter for the project's language and document
+      how to run it locally.
+- [ ] Add any required VS Code extensions to the project's recommendations.
+- [ ] Add a pull request CI check that runs the linter and fails on violations.
+- [ ] Require the lint check on protected branches and verify that a lint
+      failure blocks merging.
+
+## Build and release pipeline
+
+- [ ] Define and document the project's build command, release artifacts,
+      versioning, and release process.
+- [ ] Configure a CI build that creates and checks the expected artifacts.
+- [ ] Configure a release pipeline for the project's chosen release trigger
+      and destination, using appropriate permissions and secret management.
+- [ ] Verify the build and release process, including failure handling, before
+      relying on it for a release.
