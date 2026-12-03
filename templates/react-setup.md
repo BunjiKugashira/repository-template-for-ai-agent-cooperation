@@ -6,7 +6,7 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
 
 1. Use Node.js 24.15 or later in the Node.js 24 release line and npm. Review
    the destination before copying: the template replaces the existing
-   `.github/workflows/tests.yml` placeholder with a real test workflow and
+   `.github/workflows/tests.yml` with an application test workflow and
    supplies application, TypeScript, Prisma, PostCSS, ESLint, Vitest, and
    VS Code configuration. It replaces `.vscode/extensions.json` and
    `.vscode/launch.json`. Merge existing recommendations and launch
@@ -107,8 +107,9 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    complexity to 10; domain grouping and declaration ordering still require
    review. The Vitest tests
    cover the UI and API with test doubles. The copied `project-tests` workflow
-   also builds and starts the application against a disposable PostgreSQL
-   service, checking the HTTP interface. Its trust authentication is only for
+   also runs the repository automation tests and builds and starts the
+   application against a disposable PostgreSQL service, checking the HTTP
+   interface. Its trust authentication is only for
    the isolated CI service, never a production database. Keep `project-tests`
    required on protected branches, and verify in GitHub that both failing
    tests and lint violations block merging. Adapt the smoke test when replacing

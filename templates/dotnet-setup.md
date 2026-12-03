@@ -39,7 +39,8 @@ PostgreSQL. Return to the [template overview](README.md) or the
    checks cyclomatic complexity with a maximum of 10. The included tests
    exercise configuration validation and HTTP responses using a test probe.
    The `project-tests` workflow also runs the application against a disposable
-   PostgreSQL service. Its trust authentication is for the isolated CI service
+   PostgreSQL service and runs the repository automation tests. Its trust
+   authentication is for the isolated CI service
    only, not for production. Require that check on protected branches, and
    verify that failed tests, lint, and builds block merging.
 3. Configure `ConnectionStrings__Database` for the application process using

@@ -26,7 +26,8 @@ The [Visual Studio Code integration](.vscode/README.md) supports a shared
 editor setup.
 
 The [GitHub integration](.github/README.md) includes
-[workflows](.github/workflows/README.md) for automated repository checks.
+[workflows](.github/workflows/README.md) for automated repository checks and
+[pull request changelog automation](.github/pr-changelog/README.md).
 
 The [contribution guidelines](contribution-guidelines/README.md) define the
 shared rules for contributors.
