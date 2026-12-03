@@ -27,3 +27,5 @@ The [workflows](workflows/README.md) coordinate automated repository checks.
 
 The [pull request changelog automation](pr-changelog/README.md) maintains
 change summaries for contributions.
+
+The [rulesets](rulesets/README.md) define importable branch protections.
