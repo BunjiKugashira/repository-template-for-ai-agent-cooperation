@@ -31,5 +31,10 @@ The [GitHub integration](.github/README.md) includes
 The [contribution guidelines](contribution-guidelines/README.md) define the
 shared rules for contributors.
 
+Optional [project templates](templates/README.md) include a
+[Docker starting point](templates/docker/) and its
+[GitHub integration](templates/docker/.github/), including
+[workflow templates](templates/docker/.github/workflows/).
+
 For a new project, follow the [repository setup guide](repository-setup.md)
 and track remaining work in the [project setup roadmap](project-setup-roadmap.md).
