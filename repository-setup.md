@@ -101,6 +101,24 @@ changelog workflow in GitHub with a pull request and another commit after
 setup, including a fork if the project accepts fork contributions.
 Organization policies may restrict workflows or token permissions.
 
+For a public repository, GitHub blocks `pull_request_target` by default. To
+enable this workflow, a repository administrator must create an active policy
+under **Settings > Actions > Policies**:
+
+1. Target only `.github/workflows/pull-request-changelog.yml`.
+2. Add an event restriction allowing `pull_request_target` and
+   `workflow_dispatch`. Leave unrelated workflows outside this policy.
+3. Check that applicable organization or enterprise policies also allow these
+   events. If actor restrictions are used, allow the intended contributors and
+   automation accounts.
+
+Review the workflow and its default-branch dependencies before allowing the
+event. Never execute pull request code or enable unsafe pull request checkout
+in this privileged workflow. After creating the policy, verify an actual
+pull request event; a manually dispatched run does not verify that event.
+See [GitHub's Actions policy guidance](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution)
+and [security guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+
 Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
 test discovery, install the recommended Node.js testing extension and use
 Node.js 19 or later for the extension; Node.js 24 is recommended. These tests
