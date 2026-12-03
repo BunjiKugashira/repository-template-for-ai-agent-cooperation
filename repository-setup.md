@@ -42,8 +42,10 @@ Template repository** and publish the template first.
    hook. Each contributor must run it after cloning.
 5. Adapt the project description and directory boundaries to the new project.
    Record the application language or languages in the project documentation
-   when the project has an application. Review the license and any other
-   project-specific settings before publishing.
+   when the project has an application. Configure its Visual Studio Code
+   launch configuration when the application is introduced, and configure
+   Testing tab integration when tests are added. Review the license and any
+   other project-specific settings before publishing.
 6. Create a working branch, stage the setup changes, and commit them using a
    Conventional Commit message, for example:
 
