@@ -10,6 +10,8 @@ Return to the [project overview](README.md).
 - [ ] Verify automatic pull request changelogs and their test workflow on
       GitHub as described in the
       [setup guide](repository-setup.md#pull-request-changelogs).
+- [ ] For a public repository, configure the narrowly scoped Actions event
+      policy required by the pull request changelog workflow.
 - [ ] If the project uses .NET, consider the
       [.NET template](templates/dotnet-setup.md) for its API and test setup.
 - [ ] If the project uses React, consider the
