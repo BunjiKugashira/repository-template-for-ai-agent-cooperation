@@ -47,6 +47,7 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
      @types/react@latest @types/react-dom@latest @types/pg@latest \
      @tailwindcss/postcss@latest tailwindcss@latest postcss@latest \
      vitest@latest jsdom@latest @testing-library/react@latest @testing-library/dom@latest \
+     @playwright/test@latest \
      eslint@latest @eslint/js@latest @next/eslint-plugin-next@latest \
      eslint-plugin-react-hooks@latest eslint-plugin-simple-import-sort@latest \
      typescript-eslint@latest
@@ -80,10 +81,11 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    ```
 
    Open `http://localhost:3000` and use **Check database**. The server-only
-   Prisma client runs a read-only PostgreSQL query; the UI validates the JSON
-   response with Zod. The unauthenticated `/api/health` endpoint reveals
-   database availability: restrict or replace it if that is inappropriate for
-   the project. Its generic errors intentionally omit connection details.
+   Prisma client runs a read-only PostgreSQL query through a server function;
+   the UI validates its result with Zod. The unauthenticated server function
+   reveals database availability and can be invoked independently of the UI:
+   restrict or replace it if that is inappropriate for the project. Its
+   generic errors intentionally omit connection details.
 
    The starter application language is English. Record the project's actual
    application languages in its documentation and adapt the interface and
@@ -105,13 +107,14 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
 
    ESLint checks import and class-member ordering and limits cyclomatic
    complexity to 10; domain grouping and declaration ordering still require
-   review. The Vitest tests
-   cover the UI and API with test doubles. The copied `project-tests` workflow
+   review. The Vitest tests cover the UI and server function with test doubles.
+   The copied `project-tests` workflow
    also runs the repository automation tests, validates release versions for
    pull requests targeting `main`, and builds and starts the
-   application against a disposable PostgreSQL service, checking the HTTP
-   interface. Its trust authentication is only for
+   application against a disposable PostgreSQL service, checking the database
+   interaction through a Chromium browser. It installs Chromium and its system
+   dependencies for that check. Its trust authentication is only for
    the isolated CI service, never a production database. Keep `project-tests`
    required on protected branches, and verify in GitHub that both failing
    tests and lint violations block merging. Adapt the smoke test when replacing
-   the starter page or endpoint.
+   the starter page or server function.

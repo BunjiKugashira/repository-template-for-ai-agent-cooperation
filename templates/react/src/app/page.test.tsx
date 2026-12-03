@@ -1,48 +1,50 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { checkDatabase } from "./database-action";
 import Home from "./page";
 
+vi.mock("./database-action", () => ({
+  checkDatabase: vi.fn(),
+}));
+
 describe("database health check", () => {
-  afterEach(() => {
-    cleanup();
-    vi.unstubAllGlobals();
+  beforeEach(() => {
+    vi.resetAllMocks();
   });
 
-  it("shows success after the user checks a healthy database", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ status: "ok" }), { status: 200 }),
-    ));
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("uses the server function and shows success for a healthy database", async () => {
+    vi.mocked(checkDatabase).mockResolvedValue({ status: "ok" });
     render(<Home />);
 
     fireEvent.click(screen.getByRole("button", { name: "Check database" }));
 
     expect(await screen.findByText("Database is available.")).toBeTruthy();
-    expect(fetch).toHaveBeenCalledWith("/api/health", { cache: "no-store" });
+    expect(checkDatabase).toHaveBeenCalledOnce();
   });
 
-  it("shows a failure when the server rejects the check", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
+  it("shows a failure when the database is unavailable", async () => {
+    vi.mocked(checkDatabase).mockResolvedValue({ status: "unavailable" });
     render(<Home />);
 
     fireEvent.click(screen.getByRole("button", { name: "Check database" }));
 
     expect(await screen.findByText("Database check failed.")).toBeTruthy();
+    expect(checkDatabase).toHaveBeenCalledOnce();
   });
 
-  it("rejects malformed success responses and network errors", async () => {
-    const request = vi.fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify({ status: "invalid" }), { status: 200 }))
-      .mockRejectedValueOnce(new Error("network error"));
-    vi.stubGlobal("fetch", request);
+  it("shows a failure when the server function cannot be reached", async () => {
+    vi.mocked(checkDatabase).mockRejectedValue(new Error("network error"));
     render(<Home />);
 
     fireEvent.click(screen.getByRole("button", { name: "Check database" }));
-    expect(await screen.findByText("Database check failed.")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Check database" }));
     expect(await screen.findByText("Database check failed.")).toBeTruthy();
-    expect(request).toHaveBeenCalledTimes(2);
+    expect(checkDatabase).toHaveBeenCalledOnce();
   });
 });
