@@ -19,3 +19,10 @@ the applicable ordering within each relevant scope, such as a module or class.
 
 Where language requirements or program behavior prevent this ordering, follow
 the [deviation guideline](deviations.md) to mark and justify the exception.
+
+## Function responsibility and complexity
+
+Keep functions focused on one responsibility and avoid excessive length or
+complexity. If describing a function's purpose takes more than one or two
+sentences, consider splitting it into focused functions. Configure the linter
+to enforce a maximum function complexity where the tooling supports it.

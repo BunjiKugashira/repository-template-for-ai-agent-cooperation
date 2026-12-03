@@ -25,6 +25,8 @@ Return to the [project overview](README.md).
 - [ ] Configure the linter to enforce the
       [code organization guideline](contribution-guidelines/code-organization.md)
       wherever supported, including import and declaration ordering.
+- [ ] Configure the linter to enforce a maximum function complexity where
+      supported.
 - [ ] Add any required VS Code extensions to the project's recommendations.
 - [ ] Add a pull request CI check that runs the linter and fails on violations.
 - [ ] Require the lint check on protected branches and verify that a lint

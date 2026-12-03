@@ -15,6 +15,11 @@ remaining setup work. Return to the [project overview](README.md).
 - A GitHub plan and repository visibility that support the desired branch
   protection features. Organization policies can also restrict settings.
 
+Commitlint is limited to version 19 because version 20 currently resolves
+dependencies requiring Node.js 20, and version 21 requires Node.js 22.12 or
+later. This base template supports Node.js 18. Revisit this constraint when
+the minimum Node.js version or Commitlint's dependencies change.
+
 The template's files must be present on its default branch, and the repository
 must be marked as a template on GitHub. If **Use this template** is not
 available, ask a template administrator to enable **Settings > General >
@@ -62,7 +67,8 @@ Template repository** and publish the template first.
 
 When setting up the project linter, configure it to enforce the
 [code organization guideline](contribution-guidelines/code-organization.md)
-wherever the language and tooling support it. Follow the
+and a maximum function complexity wherever the language and tooling support
+them. Follow the
 [deviation guideline](contribution-guidelines/deviations.md) for necessary
 exceptions.
 

@@ -1,3 +1,4 @@
+// Commitlint 20's current dependencies require Node 20; version 19 supports Node 18.
 module.exports = {
   extends: ["@commitlint/config-conventional"],
   defaultIgnores: false,
