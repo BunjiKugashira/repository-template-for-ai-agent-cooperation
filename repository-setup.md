@@ -11,8 +11,7 @@ remaining setup work. Return to the [project overview](.github/README.md).
 - Access to this template and permission to create a repository in the chosen
   personal account or organization.
 - Administrator access to the new repository to configure its settings.
-- Git, the GitHub CLI, and Node.js 24.15 or later with npm. Use a supported
-  Node.js release; Node.js 24 LTS is recommended.
+- Git, the GitHub CLI, and nvm for Node.js, as described below.
 - A GitHub plan and repository visibility that support the desired branch
   protection features. Organization policies can also restrict settings.
 
@@ -38,11 +37,11 @@ Template repository** and publish the template first.
    ```sh
    gh repo clone OWNER/REPOSITORY
    cd REPOSITORY
-   npm ci
    ```
 
-   `npm ci` installs the dependencies and configures the local commit-message
-   hook. Each contributor must run it after cloning.
+   Follow the [Node.js setup](#nodejs-setup) and run `npm ci` to install
+   dependencies and configure the local commit-message hook. Each contributor
+   must do this after cloning.
 5. Adapt the project description and directory boundaries to the new project.
    Record the application language or languages in the project documentation
    when the project has an application. Configure its Visual Studio Code
@@ -68,6 +67,31 @@ and a maximum function complexity wherever the language and tooling support
 them. Follow the
 [deviation guideline](contribution-guidelines/deviations.md) for necessary
 exceptions.
+
+## Node.js setup
+
+The required Node.js version is specified in `.nvmrc` and in the root
+`package.json` engines field. Install [nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+and follow its instructions to load it in your shell. On Windows, use a
+supported Unix-like environment such as WSL. From the repository root, run:
+
+```sh
+nvm install
+nvm use
+node --version
+npm ci
+```
+
+`nvm install` installs and selects the version in `.nvmrc`; `nvm use` selects
+it in the current shell. Run `nvm use` again in new shells before using Node.js
+or npm. nvm does not switch versions automatically unless separately
+configured. The version check should match `.nvmrc`. The repository's npm
+configuration rejects installations with a Node.js version that does not
+match the declared engine. GitHub Actions uses the same `.nvmrc` file.
+
+When updating Node.js, keep `.nvmrc`, the package and lockfile engine fields,
+the setup instructions, and any dependent template requirements consistent.
+Review compatibility and run the project's checks with the new version.
 
 ## Pull request changelogs
 
