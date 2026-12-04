@@ -4,7 +4,8 @@ This optional starter uses Next.js (React), TypeScript, Tailwind CSS, Prisma
 with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
 [project overview](../.github/README.md).
 
-1. Use Node.js 24.15 or later in the Node.js 24 release line and npm. Review
+1. Select the project's Node.js version with nvm as described in the
+   [repository setup guide](../repository-setup.md#nodejs-setup). Review
    the destination before copying: the template replaces the existing
    `.github/workflows/tests.yml` with an application test workflow and
    supplies application, TypeScript, Prisma, PostCSS, ESLint, Vitest, and
@@ -30,8 +31,7 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    `prepare` script, and unrelated dependencies intact:
 
    ```sh
-   npm pkg set 'engines.node=>=24.15.0 <25' \
-     'scripts.dev=next dev' \
+   npm pkg set 'scripts.dev=next dev' \
      'scripts.build=npm run prisma:generate && next build' \
      'scripts.start=next start' \
      'scripts.prisma:generate=prisma generate' \

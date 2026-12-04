@@ -4,8 +4,8 @@ This optional starter uses ASP.NET Core, C#, Entity Framework Core, and
 PostgreSQL. Return to the [template overview](README.md) or the
 [project overview](../.github/README.md).
 
-1. Install the .NET 11 SDK and a supported Node.js version as described in the
-   [repository setup guide](../repository-setup.md#prerequisites). Review
+1. Install the .NET 11 SDK and select the project's Node.js version using the
+   [repository setup guide](../repository-setup.md#nodejs-setup). Review
    existing destination files before copying.
    The template replaces `.github/workflows/tests.yml` with a .NET workflow;
    merge the workflows if the project already has another test suite, such
