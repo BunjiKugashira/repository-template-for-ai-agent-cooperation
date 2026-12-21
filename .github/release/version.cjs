@@ -2,7 +2,7 @@
 
 const { applyEdits, modify } = require("jsonc-parser");
 const semver = require("semver");
-const { checkVersions, SEMVER } = require("./release.cjs");
+const { checkVersions, PROJECT_VERSION, releaseChannel } = require("./release.cjs");
 
 const COMMITS_QUERY = `
   query VersionCommits($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
@@ -32,8 +32,8 @@ const COMMIT_MUTATION = `
  * @throws {Error} If the version or commit messages cannot be parsed.
  */
 async function nextVersion(base, messages) {
-  if (typeof base !== "string" || !SEMVER.test(base) || !semver.valid(base)) {
-    throw new Error("The base project version must be a valid semantic version.");
+  if (typeof base !== "string" || !PROJECT_VERSION.test(base) || !semver.valid(base)) {
+    throw new Error("The base project version must be a stable semantic version without build metadata.");
   }
   if (!Array.isArray(messages) || messages.some((message) => typeof message !== "string")) {
     throw new Error("Invalid pull request commit messages.");
@@ -66,7 +66,7 @@ function versionedFiles(packageText, lockText, version) {
       ("version" in lock && typeof lock.version !== "string")) {
     throw new Error("Missing or invalid package lock version.");
   }
-  if (typeof version !== "string" || !SEMVER.test(version)) throw new Error("Invalid project version.");
+  if (typeof version !== "string" || !PROJECT_VERSION.test(version)) throw new Error("Invalid project version.");
   const updatedPackage = replaceJsonValue(packageText, ["version"], version);
   let updatedLock = replaceJsonValue(lockText, ["packages", "", "version"], version);
   if ("version" in lock) updatedLock = replaceJsonValue(updatedLock, ["version"], version);
@@ -183,8 +183,8 @@ async function readPull(github, owner, repo, number, snapshot) {
     throw new Error("Invalid or closed develop pull request.");
   }
   if (pull.head.repo.id !== pull.base.repo.id) throw new Error("Fork branches must update their version manually.");
-  if (["develop", "main", "master"].includes(pull.head.ref)) {
-    throw new Error("Protected branches cannot receive version commits.");
+  if (releaseChannel(pull.head.ref) !== null) {
+    throw new Error("Release branches cannot receive version commits.");
   }
   if (pull.head.sha !== snapshot.head || pull.base.sha !== snapshot.base) {
     throw new Error("Pull request changed during version update; rerun the workflow.");

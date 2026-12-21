@@ -30,8 +30,11 @@ Template repository** and publish the template first.
    from template**.
 3. Check the new repository's default branch under **Settings > General** and
    choose the branch that should receive ordinary protected changes. Releases
-   are published from `main`, even if the default branch is different. Ensure
-   `main` exists and is protected before introducing the release workflow.
+   are published from the configured alpha, beta, and full-release branches,
+   even if the default branch is different. Protect `main` before the setup
+   pull request, and protect `develop` before accepting changes into it.
+   Create `main` from the template's initial commit first if it does not yet
+   exist.
 4. Clone the new repository, substituting its owner and name:
 
    ```sh
@@ -42,24 +45,39 @@ Template repository** and publish the template first.
    Follow the [Node.js setup](#nodejs-setup) and run `npm ci` to install
    dependencies and configure the local commit-message hook. Each contributor
    must do this after cloning.
-5. Adapt the project description and directory boundaries to the new project.
+5. Disable the release workflow in GitHub Actions during initial setup.
+   Explicitly choose the new project's initial stable SemVer version, distinct
+   from the template version. Replace the template archive with the project's
+   release build as described below. Adapt the project
+   description and directory boundaries to the new project.
    Record the application language or languages in the project documentation
    when the project has an application. Configure its Visual Studio Code
    launch configuration when the application is introduced, and configure
    Testing tab integration when tests are added. Review the license and any
    other project-specific settings before publishing.
-6. Create a descriptively named working branch with a suitable prefix, stage
-   the setup changes, and commit them using a Conventional Commit message.
+6. Create a descriptively named working branch based on `main` with a suitable
+   prefix, stage the setup changes, and commit them using a Conventional
+   Commit message.
    Never commit directly on `develop`, `master`, or `main`. For example:
 
    ```sh
+   git switch main
    git switch -c chore/repository-setup
+   npm version 1.0.0 --no-git-tag-version
    # Stage the intended setup changes.
    git commit -m "chore: configure repository"
    git push -u origin chore/repository-setup
    ```
 
-   Open a pull request targeting the default branch. Do not merge it yet.
+   Replace `1.0.0` with the chosen project version. Open a pull request
+   targeting `main`. Do not merge it yet. Once the setup
+   pull request is merged, create `develop` from the resulting `main` commit
+   before accepting develop pull requests. This ensures develop's first
+   version calculation starts from the project's chosen version rather than
+   the template version. Configure the app and both branch protections, then
+   re-enable the release workflow. The setup merge itself is not released.
+   If `develop` already exists, reconcile it through a pull request and verify
+   its version before relying on automation.
 
 When setting up the project linter, configure it to enforce the
 [code organization guideline](contribution-guidelines/code-organization.md)
@@ -155,11 +173,35 @@ For projects using Docker, follow the
 templates and require both Docker build checks. Projects without Docker do
 not need these workflows.
 
-## Configure develop versions and main releases
+## Configure develop versions and releases
 
-Every merge into `main` publishes a GitHub release and a `v<version>` tag for
-the merged commit, with GitHub-generated release notes. The workflow does not
-publish the private npm package or create a release pull request.
+The release workflow publishes from these branches:
+
+| Branch | Release | Tag |
+| --- | --- | --- |
+| `alpha`, `alpha/*`, `dev`, `develop`, `development` | Alpha prerelease | `v<version>-alpha.g<full-commit-sha>` |
+| `beta`, `beta/*`, `stage`, `staging` | Beta prerelease | `v<version>-beta.g<full-commit-sha>` |
+| `release`, `main`, `master` | Stable release | `v<version>` |
+
+In the wildcard patterns, `*` matches one nonempty branch-name component, not
+additional slashes. Git cannot have both `alpha` and `alpha/*` branches, or
+both `beta` and `beta/*` branches, at the same time. Tags refer to the merged
+commit and releases use GitHub-generated notes. The prerelease suffixes follow
+SemVer and identify the commit. The workflow ignores branch creation and
+deletion but also runs on direct pushes. Import and verify the included
+rulesets to require pull requests for every release branch. The workflow does
+not publish the private npm package or create a release pull request.
+
+Each release includes `release-build.tar.gz`. This template has no application,
+so its initial artifact archives the committed template files; it is not an
+application build. Before the first project release, replace the archive
+command in the release workflow with the project's production build and
+package its output at `$RUNNER_TEMP/release-build.tar.gz`. Use the supplied
+`RELEASE_VERSION` environment variable when embedding the version in the
+build, including its alpha or beta suffix. Verify the archive contains the actual
+release build and that a failed build prevents publication. If the project
+uses Docker, also configure the
+[Docker publication workflow](templates/docker-setup.md).
 
 The root `package.json` version is the source of truth; see the
 [versioning guideline](contribution-guidelines/versioning.md). For a pull
@@ -167,9 +209,10 @@ request into `develop`, the automation calculates the next version from the
 current `develop` version and all non-merge commits in the pull request:
 breaking changes take precedence and increment the major version; otherwise
 features increment the minor version; all other changes increment the patch
-version. Semantic version increments also handle prereleases according to the
-`semver` package. The bot commits matching package and lockfile versions to
-the pull request's working branch. It does not create a release. The required
+version. The stored project version must be stable and must not include
+build metadata; the workflow adds the prerelease suffix for alpha and beta releases.
+The bot commits matching package and lockfile versions to the pull request's
+working branch. It does not itself create a release. The required
 `project-tests` check rejects an incorrect version or inconsistent lockfile.
 
 The version is recalculated when the pull request is opened, reopened, edited,
@@ -180,13 +223,14 @@ checks. Resolve any version-file merge conflicts on the working branch first.
 If a race or API error makes the update fail, rerun the failed workflow.
 Its app-generated commit triggers fresh pull request checks.
 
-The bot never writes to forks or to `develop`, `main`, or `master`. For a fork,
+The bot never writes to forks or to any release branch. For a fork,
 the contributor must update both version fields in the root package lockfile
 and the package version manually to the value reported by `project-tests`.
 The version-update job reports an error for a fork, even when the contributor
 has updated the version manually; the required checks still validate it.
-For changes originating on a protected branch, create a working branch and
-merge the protected branch into it, then use that branch for the pull request.
+For changes originating on a release or other protected branch, create a
+working branch and merge that branch into it, then use the working branch for
+the pull request.
 The app must not bypass branch protection. Other protected branches are also
 subject to their configured rules.
 
@@ -202,19 +246,26 @@ merging. For example, for a feature with no breaking changes:
 npm version minor --no-git-tag-version
 ```
 
-For pull requests into `main`, the required `project-tests` check rejects an
-unchanged version, an inconsistent lockfile, and an existing release tag.
-On the first pull request to a `main` branch without a package, the existing
-project version can be used if its tag does not exist. Keep the development
-branch's version in sync with `main` through a pull request using a merge
-commit, so the shared branch history is preserved. Changes targeting other
-branches do not require a version increment.
+For pull requests into `release`, `main`, or `master`, the required
+`project-tests` check rejects an unchanged version, an inconsistent lockfile,
+and an existing release tag. On the first pull request to a full-release branch
+without a package, the existing project version can be used if its tag does
+not exist. Full-release branches share the same tag namespace: a version
+already published from one branch cannot be published again for a different
+commit on another. Choose a new version before merging such changes; tags are
+never moved. Keep branch histories in sync through pull requests using merge
+commits. Only pull requests into `develop` receive automatic version updates;
+on other branches update package and lockfile versions manually as needed.
 
-Before the first merge to `main`, a repository administrator must:
+Before enabling release publication for any branch, a repository
+administrator must:
 
 1. [Register a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
-   with repository permission **Contents: read and write**. Disable the
-   webhook if it is not needed.
+   with repository permissions **Contents: read and write** and
+   **Workflows: read and write**. GitHub requires the latter when a release's
+   target changes workflow files relative to the default branch. This is a
+   powerful permission; restrict and protect the app accordingly. Disable
+   the webhook if it is not needed.
 2. Install the app on the new repository. Do not grant it permission to bypass
    branch protection. Restrict its installation to the intended repositories.
 3. Generate an app private key. Under **Settings > Secrets and variables >
@@ -225,18 +276,27 @@ Before the first merge to `main`, a repository administrator must:
 
 The workflow uses a short-lived app installation token so the resulting
 release can trigger other workflows, such as Docker image publication.
-Missing or incorrect app configuration causes the workflow to fail. If
-publication fails, rerun the failed workflow for the original commit after
-correcting the problem; an existing tag must point to that same commit.
-The workflow does not overwrite a tag pointing elsewhere.
+Missing or incorrect app configuration causes the workflow to fail. The
+workflow creates a draft, uploads the build, and only then publishes the
+release, so a failed upload cannot trigger image publication. If publication
+fails, rerun the failed workflow for the original commit after correcting the
+problem. An existing tag must point to that same commit, and an existing
+artifact must match the rebuilt artifact's size and SHA-256 digest. The
+workflow does not overwrite conflicting tags or artifacts. Make project
+builds reproducible to support retries. If a rebuilt artifact differs,
+investigate the difference and explicitly remove the old asset from the draft
+before rerunning; never modify a published release to hide a mismatch.
 
 Verify that an ordinary pull request into `develop` receives the expected
 version commit and fresh checks, and that concurrent or stale pull requests
 cannot merge with the wrong version. If accepting forks, verify the manual
-fork flow. Verify that an unchanged or already tagged version blocks a pull
-request to `main`, and that its merge creates the expected tag and GitHub
-release. Protect both branches and verify the required checks before relying
-on this process.
+fork flow. Verify merges into alpha and beta branches create the expected
+prerelease tags and build artifacts. Verify that an unchanged or already
+tagged version blocks a pull request to each full-release branch, and that a
+valid merge creates the expected stable tag, release, and build artifact.
+For Docker projects verify all release types publish matching image tags.
+Protect every release branch in use and verify the required checks before
+relying on this process.
 
 ## Make the required checks available
 
@@ -256,8 +316,8 @@ on this process.
 
 ## Protect the default branch
 
-Import both [develop](github/rulesets/develop.json) and
-[master/main](github/rulesets/master-and-main.json) rulesets from
+Import both [prerelease](github/rulesets/develop.json) and
+[full-release](github/rulesets/master-and-main.json) rulesets from
 **Settings > Rules > Rulesets > New ruleset > Import a ruleset**. Review each
 import and select **Create**. They also apply if a named branch is created
 later. Adapt the targets if the project uses another protected default branch.
@@ -269,12 +329,13 @@ of leaving older overlapping rulesets in force. GitHub applies all applicable
 rulesets, so conflicting merge-method restrictions can block pull requests.
 
 The rulesets require a pull request, the `commitlint` and `project-tests`
-checks from GitHub Actions, and an up-to-date branch. `develop` allows merge
-commits and rebase merging; `master` and `main` require merge commits. They
-block force pushes and branch deletion, and contain no bypass actors. They do
-not require review approval; configure approvals according to the project's
-review process. Under **Settings > General > Pull Requests**, enable both
-**Allow merge commits** and **Allow rebase merging**.
+checks from GitHub Actions, and an up-to-date branch. Alpha and beta branches
+allow merge commits and rebase merging; `release`, `master`, and `main`
+require merge commits. They block force pushes and branch deletion, and
+contain no bypass actors. They do not require review approval; configure
+approvals according to the project's review process. Under **Settings >
+General > Pull Requests**, enable both **Allow merge commits** and **Allow
+rebase merging**.
 
 Use **Create a merge commit** for releases and when bringing `main` back into
 `develop`; rebasing between these branches creates different commit identities
@@ -320,8 +381,8 @@ permissions.
    an invalid commit message, confirm `commitlint` fails and merging is
    blocked, then close the test pull request without merging it.
 5. Once the setup pull request passes all requirements, use **Create a merge
-   commit** for `main` or `master`. For `develop`, use either **Create a merge
-   commit** or **Rebase and merge**.
+   commit** for `release`, `main`, or `master`. For alpha and beta branches,
+   use either **Create a merge commit** or **Rebase and merge**.
 
 When application tests are added, also verify on an unmerged
 pull request that a failing test blocks merging and that the required test

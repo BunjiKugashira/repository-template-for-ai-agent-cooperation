@@ -118,6 +118,15 @@ test("never writes to forks or protected branches", async () => {
   }
 });
 
+test("never writes version commits directly to any release branch", async () => {
+  for (const headRef of ["alpha", "alpha/test", "dev", "develop", "development", "beta",
+    "beta/test", "stage", "staging", "release", "main", "master"]) {
+    const fixture = createFixture({ headRef });
+    await assert.rejects(updatePullRequestVersion(fixture.github, "owner", "repo", 7, fixture.github), /branch/i, headRef);
+    assert.equal(fixture.mutations.length, 0, headRef);
+  }
+});
+
 test("rejects a pull request that changes during processing", async () => {
   const fixture = createFixture({ stale: true });
   await assert.rejects(updatePullRequestVersion(fixture.github, "owner", "repo", 7, fixture.github), /changed/i);

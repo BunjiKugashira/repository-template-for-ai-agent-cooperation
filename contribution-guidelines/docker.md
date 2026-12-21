@@ -25,8 +25,9 @@ report failures. Require both build checks on protected target branches.
 
 Publish production images to GitHub Container Registry by default when a
 GitHub release is published. If another image host is selected during project
-setup, configure the release workflow for that host instead. Use the root
-package version as the image version.
+setup, configure the release workflow for that host instead. Use the release
+version as the image version, including the alpha or beta suffix for
+prereleases.
 
 The [optional Docker templates](../templates/docker-setup.md) provide a
 starting point. Adapt them to the application before enabling the workflows.

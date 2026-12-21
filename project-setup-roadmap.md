@@ -49,17 +49,18 @@ Return to the [project overview](.github/README.md).
       and configure production image publication for the selected image host.
 - [ ] Create and install a GitHub App for release publication, and configure its
       client ID and private key as described in the
-      [repository setup guide](repository-setup.md#configure-releases-from-main).
-- [ ] Choose the project's initial version before its first release and keep
-      the npm package and lockfile consistent.
+      [repository setup guide](repository-setup.md#configure-develop-versions-and-releases).
+- [ ] Explicitly choose the new project's initial version rather than carrying
+      forward the template version; update the root package and lockfile.
 - [ ] If the application displays a version, derive it from the root package
       version in accordance with the
       [versioning guideline](contribution-guidelines/versioning.md).
-- [ ] Protect `main` and verify that a pull request with an unchanged or
-      already tagged version cannot merge. Verify that a valid merge publishes
-      the expected tag and GitHub release.
-- [ ] Define and document the project's build command, release artifacts,
-      versioning, and release process.
+- [ ] Protect every release branch in use; verify alpha, beta, and stable
+      releases, and that a pull request to a full-release branch with an
+      unchanged or already tagged version cannot merge.
+- [ ] Replace the template archive with the project's release build. Pass the
+      actual release version to the build, and document and verify the
+      resulting artifact.
 - [ ] Configure a CI build that creates and checks the expected artifacts.
 - [ ] Configure a release pipeline for the project's chosen release trigger
       and destination, using appropriate permissions and following the

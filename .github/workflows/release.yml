@@ -2,19 +2,34 @@ name: Publish release
 
 on:
   push:
-    branches: [main]
+    branches: [alpha, 'alpha/*', dev, develop, development, beta, 'beta/*', stage, staging, release, main, master]
 
 permissions:
   contents: read
 
 jobs:
   publish-release:
+    if: github.event.created == false && github.event.deleted == false
     runs-on: ubuntu-latest
     steps:
       - name: Check out merged commit
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Determine release version
+        id: version
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { checkVersions, releaseVersion } = require("./.github/release/release.cjs");
+            const projectVersion = checkVersions(null, require("./package.json"), require("./package-lock.json"));
+            const version = releaseVersion(context.ref.replace("refs/heads/", ""), projectVersion, context.sha);
+            core.setOutput("version", version);
+      - name: Build release artifact
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git archive --format=tar.gz --output "$RUNNER_TEMP/release-build.tar.gz" "$GITHUB_SHA"
       - name: Create GitHub App token
         id: app-token
         uses: actions/create-github-app-token@v3
@@ -22,12 +37,18 @@ jobs:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-workflows: write
       - name: Publish release
         uses: actions/github-script@v9
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           script: |
-            const { checkVersions, publishRelease } = require("./.github/release/release.cjs");
-            const version = checkVersions(null, require("./package.json"), require("./package-lock.json"));
-            const result = await publishRelease(github, context.repo.owner, context.repo.repo, context.sha, version);
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { publishRelease } = require("./.github/release/release.cjs");
+            const artifact = fs.readFileSync(path.join(process.env.RUNNER_TEMP, "release-build.tar.gz"));
+            const version = process.env.RELEASE_VERSION;
+            const result = await publishRelease(github, context.repo.owner, context.repo.repo, context.sha, version, artifact);
             core.info(`Release ${result}: v${version}`);
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}

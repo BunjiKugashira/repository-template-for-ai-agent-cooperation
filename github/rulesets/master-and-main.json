@@ -1,11 +1,11 @@
 {
-  "name": "Protect master and main",
+  "name": "Protect full-release branches",
   "target": "branch",
   "enforcement": "active",
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
-      "include": ["refs/heads/master", "refs/heads/main"],
+      "include": ["refs/heads/release", "refs/heads/master", "refs/heads/main"],
       "exclude": []
     }
   },

@@ -26,6 +26,7 @@ branches change. Use the least permissions needed by the workflow.
 The initial `project-tests` job runs the pull request changelog, release
 automation, version automation, and branch ruleset tests. It also checks
 develop versions for pull requests targeting `develop` and release versions
-for pull requests targeting `main`. It does not provide evidence that a project's
-application is tested. Add application tests as soon as an application is
-introduced. The existing commit message check does not substitute for tests.
+for pull requests targeting `release`, `main`, or `master`. It does not
+provide evidence that a project's application is tested. Add application
+tests as soon as an application is introduced. The existing commit message
+check does not substitute for tests.
