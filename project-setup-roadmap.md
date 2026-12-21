@@ -21,6 +21,9 @@ Return to the [project overview](.github/README.md).
 - [ ] Add unit and integration tests following the
       [test-driven development guideline](contribution-guidelines/test-driven-development.md)
       and document how to run them locally.
+- [ ] Apply the
+      [database migrations guideline](contribution-guidelines/migrations.md)
+      when defining and changing application data structures.
 - [ ] Configure and verify test discovery and execution in the VS Code Testing
       tab; list any required extensions.
 - [ ] Add application tests to `project-tests` before merging them, preserving

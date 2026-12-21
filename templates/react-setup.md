@@ -69,7 +69,9 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
 
    Client generation and builds do not need a database connection. The starter
    schema has no application models; define the project's models and create
-   and apply migrations before implementing persistent business data.
+   and apply migrations before implementing persistent business data. Follow
+   the [database migrations guideline](../contribution-guidelines/migrations.md)
+   for working-branch changes.
 4. Configure `DATABASE_URL` for the application process using a secret manager
    or the deployment platform's secret facilities. Do not commit credentials.
    The [secrets guideline](../contribution-guidelines/secrets.md) prohibits

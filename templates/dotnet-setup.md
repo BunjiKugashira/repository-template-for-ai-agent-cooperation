@@ -76,6 +76,9 @@ PostgreSQL. Return to the [template overview](README.md) or the
    Generate migrations after defining a model and review them before applying
    them. Both migration commands need database configuration available to the
    process. Do not put credentials in the tool manifest or source control.
+   Follow the
+   [database migrations guideline](../contribution-guidelines/migrations.md)
+   for working-branch changes.
 4. Open the project root in VS Code and install the recommended C# and C# Dev
    Kit extensions; recommendations do not install extensions automatically.
    The copied **Start .NET API** launch configuration builds the API first.
