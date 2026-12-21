@@ -87,3 +87,6 @@ The [pull request changelog automation](pr-changelog/README.md) maintains
 change summaries for contributions.
 
 The [release automation](release/README.md) validates and publishes releases.
+
+The [pull request template](PULL_REQUEST_TEMPLATE.md) prompts contributors to
+identify fixed issues with GitHub closing keywords.
