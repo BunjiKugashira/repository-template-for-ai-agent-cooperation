@@ -25,3 +25,6 @@ to be clearly separated.
 ## Subdirectories
 
 The [rulesets](rulesets/README.md) provide importable branch protection.
+
+The [Actions policies](<actions policies/README.md>) configure repository
+workflow policies.

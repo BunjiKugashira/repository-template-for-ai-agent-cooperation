@@ -35,7 +35,8 @@ The [GitHub integration](.github/README.md) includes
 [release automation](.github/release/README.md).
 
 The [GitHub setup configuration](github/README.md) contains importable
-[rulesets](github/rulesets/README.md) for branch protection.
+[rulesets](github/rulesets/README.md) for branch protection and
+[Actions policies](<github/actions policies/README.md>) for workflow policies.
 
 The [contribution guidelines](contribution-guidelines/README.md) define the
 shared rules for contributors.
