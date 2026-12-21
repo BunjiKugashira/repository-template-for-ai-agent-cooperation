@@ -3,6 +3,11 @@
 The [Contribution Guidelines](contribution-guidelines/) are mandatory for all
 contributions. Follow the guidelines there for every change.
 
+Pull requests must reference every issue they fix with a GitHub closing
+keyword, such as `Fixes #123`, so GitHub closes the issue when the pull request
+is merged. Remove the placeholder or replace it with the issue number in the
+pull request description.
+
 ## Commit message checks
 
 Follow the [Node.js setup instructions](repository-setup.md#nodejs-setup) and
