@@ -3,6 +3,9 @@
 This area contains the mandatory rules for contributions to the repository.
 They apply equally to people and AI agents.
 
+Database schema changes must follow the
+[database migrations guideline](migrations.md).
+
 ## What belongs here?
 
 General, human-readable guidelines for working on the repository and
