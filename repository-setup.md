@@ -111,6 +111,15 @@ When updating Node.js, keep `.nvmrc`, the package and lockfile engine fields,
 the setup instructions, and any dependent template requirements consistent.
 Review compatibility and run the project's checks with the new version.
 
+## Local merge messages
+
+The local commit hook changes a merge message starting with `Merge ` to start
+with `chore: merge ` before Commitlint checks it. This supports automatic
+merges from GitHub Desktop and other Git clients while preserving the message
+body. Git also identifies a message supplied with `git merge -m` as a merge
+message, so the same conversion applies if it starts with `Merge `. Already
+conventional messages and ordinary commit messages are not changed.
+
 ## Pull request changelogs
 
 Once the changelog workflow and its supporting code are on the default
