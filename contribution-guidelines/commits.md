@@ -13,6 +13,11 @@ those branches through a pull request.
 Automation must also create changes on a separate, appropriately prefixed
 branch and use a pull request.
 
+When a pull request fixes an issue, include a GitHub closing keyword for that
+issue in the pull request description, for example `Fixes #123`. GitHub closes
+the issue automatically after the pull request is merged into the default
+branch. A pull request without the closing keyword does not close the issue.
+
 ## Commit scope
 
 Each commit should represent one coherent functional change. One commit means
