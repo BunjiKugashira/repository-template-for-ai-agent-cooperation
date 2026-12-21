@@ -148,7 +148,7 @@ Run the automation tests locally with `npm run test:pr-changelog`. For VS Code
 test discovery, install the recommended Node.js testing extension. These tests
 run in the required `project-tests` check alongside any application tests.
 Run the release, version, and ruleset tests with
-`node --test .github/release/release.test.cjs .github/release/version.test.cjs .github/rulesets/rulesets.test.cjs`.
+`node --test .github/release/release.test.cjs .github/release/version.test.cjs .github/workflows/rulesets.test.cjs`.
 
 For projects using Docker, follow the
 [Docker setup guide](templates/docker-setup.md) to adapt the optional
@@ -256,8 +256,8 @@ on this process.
 
 ## Protect the default branch
 
-Import both [develop](.github/rulesets/develop.json) and
-[master/main](.github/rulesets/master-and-main.json) rulesets from
+Import both [develop](github/rulesets/develop.json) and
+[master/main](github/rulesets/master-and-main.json) rulesets from
 **Settings > Rules > Rulesets > New ruleset > Import a ruleset**. Review each
 import and select **Create**. They also apply if a named branch is created
 later. Adapt the targets if the project uses another protected default branch.

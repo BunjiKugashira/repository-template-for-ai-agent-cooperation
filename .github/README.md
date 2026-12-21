@@ -23,8 +23,8 @@ than committed directly to protected branches.
 ## Automated collaboration and releases
 
 GitHub workflows check contributions and maintain a changelog in pull request
-descriptions. Importable rulesets provide branch protection, including
-required checks. The release workflow publishes a release when a change is
+descriptions. Importable [rulesets](../github/rulesets/README.md) provide branch
+protection, including required checks. The release workflow publishes a release when a change is
 merged into `main`. Pull requests into `develop` receive an automatic version
 increment on their working branch; not every version is released. Repository
 administrators must configure the necessary GitHub App and protection settings
@@ -82,5 +82,3 @@ The [pull request changelog automation](pr-changelog/README.md) maintains
 change summaries for contributions.
 
 The [release automation](release/README.md) validates and publishes releases.
-
-The [rulesets](rulesets/README.md) define importable branch protections.

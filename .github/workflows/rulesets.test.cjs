@@ -1,12 +1,22 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const test = require("node:test");
 
 const rulesets = [
-  { file: "develop", ruleset: require("./develop.json"), branches: ["refs/heads/develop"] },
-  { file: "master and main", ruleset: require("./master-and-main.json"), branches: ["refs/heads/master", "refs/heads/main"] },
+  { file: "develop", ruleset: require("../../github/rulesets/develop.json"), branches: ["refs/heads/develop"] },
+  { file: "master and main", ruleset: require("../../github/rulesets/master-and-main.json"), branches: ["refs/heads/master", "refs/heads/main"] },
 ];
+
+test("keeps importable rulesets in the visible GitHub setup directory", () => {
+  const root = path.resolve(__dirname, "../..");
+  for (const name of ["develop.json", "master-and-main.json"]) {
+    assert.ok(fs.existsSync(path.join(root, "github", "rulesets", name)), name);
+    assert.equal(fs.existsSync(path.join(root, ".github", "rulesets", name)), false, name);
+  }
+});
 
 test("protects only the intended branches without bypass", () => {
   for (const { file, ruleset, branches } of rulesets) {
