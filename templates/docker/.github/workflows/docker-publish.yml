@@ -16,10 +16,12 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
           persist-credentials: false
-      - name: Read project version
+      - name: Read release version
         id: version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          node -e 'const { version } = require("./package.json"); if (typeof version !== "string" || !/^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(version)) throw new Error("Package version must be a Docker-compatible semantic version"); console.log(`version=${version}`);' >> "$GITHUB_OUTPUT"
+          node -e 'const { imageVersion } = require("./.github/release/release.cjs"); const { version } = require("./package.json"); console.log(`version=${imageVersion(process.env.RELEASE_TAG, version)}`);' >> "$GITHUB_OUTPUT"
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Log in to GitHub Container Registry

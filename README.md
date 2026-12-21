@@ -31,9 +31,12 @@ editor setup.
 
 The [GitHub integration](.github/README.md) includes
 [workflows](.github/workflows/README.md) for automated repository checks and
-[pull request changelog automation](.github/pr-changelog/README.md),
-[release automation](.github/release/README.md), as well as
-[rulesets](.github/rulesets/README.md) for branch protection.
+[pull request changelog automation](.github/pr-changelog/README.md), and
+[release automation](.github/release/README.md).
+
+The [GitHub setup configuration](github/README.md) contains importable
+[rulesets](github/rulesets/README.md) for branch protection and
+[Actions policies](<github/actions policies/README.md>) for workflow policies.
 
 The [contribution guidelines](contribution-guidelines/README.md) define the
 shared rules for contributors.

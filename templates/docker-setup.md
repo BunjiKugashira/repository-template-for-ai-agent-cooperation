@@ -34,11 +34,11 @@ Use these templates only for projects that use Docker. Return to the
    Confirm that a failed build blocks merging.
 5. By default, the publication workflow builds the `production` target from
    the published GitHub release tag and pushes it to
-   `ghcr.io/<owner>/<repository>` with the root package version as the image
-   tag. Ensure GitHub Packages is available, the workflow has permission to
-   write packages, and the package's visibility is appropriate. The project
-   version must be a Docker-compatible semantic version; build metadata
-   containing `+` is not supported by this template.
+   `ghcr.io/<owner>/<repository>` with the release version as the image tag,
+   including the alpha or beta suffix on prereleases. Ensure GitHub Packages is
+   available, the workflow has permission to write packages, and the package's
+   visibility is appropriate. The workflow validates release tags against the
+   stable root package version and the template's prerelease version format.
 6. If the project specifies another image host, adapt the publication
    workflow, authentication, and permissions before enabling it. Follow the
    [secrets guideline](../contribution-guidelines/secrets.md). Verify the

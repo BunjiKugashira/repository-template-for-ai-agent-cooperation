@@ -1,11 +1,21 @@
 {
-  "name": "Protect develop",
+  "name": "Protect prerelease branches",
   "target": "branch",
   "enforcement": "active",
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
-      "include": ["refs/heads/develop"],
+      "include": [
+        "refs/heads/alpha",
+        "refs/heads/alpha/*",
+        "refs/heads/dev",
+        "refs/heads/develop",
+        "refs/heads/development",
+        "refs/heads/beta",
+        "refs/heads/beta/*",
+        "refs/heads/stage",
+        "refs/heads/staging"
+      ],
       "exclude": []
     }
   },

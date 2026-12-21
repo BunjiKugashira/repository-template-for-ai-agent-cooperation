@@ -1,0 +1,11 @@
+if [ "${2-}" = "merge" ]; then
+  node - "$1" <<'NODE'
+const fs = require("node:fs");
+
+const file = process.argv[2];
+const message = fs.readFileSync(file, "utf8");
+if (message.startsWith("Merge ")) {
+  fs.writeFileSync(file, `chore: merge ${message.slice(6)}`);
+}
+NODE
+fi
