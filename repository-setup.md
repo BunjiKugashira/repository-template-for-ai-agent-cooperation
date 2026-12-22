@@ -107,6 +107,22 @@ configured. The version check should match `.nvmrc`. The repository's npm
 configuration rejects installations with a Node.js version that does not
 match the declared engine. GitHub Actions uses the same `.nvmrc` file.
 
+In a VS Code Remote-SSH session, the recommended
+`connor4312.nodejs-testing` extension resolves its default
+`nodejs-testing.nodejsPath` value, `node`, in the VS Code Server environment.
+Running `nvm use` in a terminal does not necessarily change that already
+running environment. After `nvm use`, restart the VS Code window or the remote
+VS Code Server and reconnect.
+
+If the test worker still uses the wrong Node.js version, tests may be
+discovered in the Testing tab but fail before running, for example with
+`SyntaxError: Unexpected token '.'`. Run `nvm which "$(cat .nvmrc)"` in the
+remote repository root, then set `nodejs-testing.nodejsPath` in the VS Code
+**Remote User Settings** to the absolute path printed by that command. This
+path is machine-specific and must not be added to the shared workspace
+configuration. After changing the setting, run the tests directly from the
+VS Code Testing tab.
+
 When updating Node.js, keep `.nvmrc`, the package and lockfile engine fields,
 the setup instructions, and any dependent template requirements consistent.
 Review compatibility and run the project's checks with the new version.
