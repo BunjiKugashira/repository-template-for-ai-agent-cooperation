@@ -13,3 +13,5 @@ descriptively named, appropriately prefixed working branch as specified in the
 
 A request to commit may be fulfilled with multiple commits when needed to
 follow the [commit scope rule](contribution-guidelines/commits.md#commit-scope).
+
+Agents must never merge pull requests. All merges require a human reviewer's approval.
