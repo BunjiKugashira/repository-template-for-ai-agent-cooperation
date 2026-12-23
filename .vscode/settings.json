@@ -1,4 +1,7 @@
 {
   "nodejs-testing.include": ["./", ".github/pr-changelog", ".github/release", ".github/workflows"],
+  "chat.editor.localAgent.enabled": true,
+  "chat.defaultToCopilotHarness": false,
+  "chat.editor.preferCopilotHarness": false,
   "chat.subagents.allowInvocationsFromSubagents": true
 }
