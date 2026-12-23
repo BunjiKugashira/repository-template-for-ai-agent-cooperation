@@ -86,6 +86,45 @@ them. Follow the
 [deviation guideline](contribution-guidelines/deviations.md) for necessary
 exceptions.
 
+## Local agents
+
+The repository profiles expose Local Coder and Local Director; the other
+profiles are available for delegation. Local Director coordinates the
+specialists and runs independent work in parallel where possible. VS Code's
+shared settings enable nested subagents in the Local harness; other harnesses
+manage delegation separately. Coding and Testing can request focused
+research and validation; Research and Review can request read-only inspection
+or public research. Git can request public research, and Web can divide
+independent public lookups. Delegations are bounded and must not send private
+repository content or secrets to Web Agent.
+
+For Local Coder in the Local harness, enable Run Subagent in the tools picker.
+The `agents` allowlists apply to the Local harness; the Copilot harness manages
+delegation differently. Agent instructions are not a security boundary, so
+review the tools, permissions, and delegated tasks actually used.
+
+Configure the listed Ollama models in VS Code and, for Copilot CLI or a
+registered environment host, register the same models with the
+`ollama-models` provider in that host's CLI configuration. The profiles list
+both VS Code display names and CLI provider-qualified IDs, and require a
+matching model rather than falling back to a cloud model. Model-list support
+requires Copilot CLI 1.0.83 or later. A registered host must be running and
+selected as the environment before starting the session on GitHub.com.
+VS Code does not forward `model-policy` when converting profiles for its
+Copilot harness, so this policy is not a runtime-wide guarantee for
+delegated agents there. Check the actual model used for each delegation.
+
+Start a new session after changing the profiles or model configuration, and
+verify that both profiles appear, that delegated work uses the intended
+models, and that available tools and permissions match the task. Tool
+availability and nested delegation differ between harnesses. The VS Code
+Local harness is deprecated and scheduled for removal in February 2027;
+the Copilot harness is its successor.
+
+See the [VS Code custom agent reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference),
+[Copilot CLI agent guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli),
+and [custom environment guide](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-a-custom-environment).
+
 ## Node.js setup
 
 The required Node.js version is specified in `.nvmrc` and in the root

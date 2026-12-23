@@ -1,3 +1,4 @@
 {
-  "nodejs-testing.include": ["./", ".github/pr-changelog", ".github/release", ".github/workflows"]
+  "nodejs-testing.include": ["./", ".github/pr-changelog", ".github/release", ".github/workflows"],
+  "chat.subagents.allowInvocationsFromSubagents": true
 }
