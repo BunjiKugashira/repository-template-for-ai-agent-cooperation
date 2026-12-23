@@ -1,29 +1,52 @@
+# Agents
+
+This directory contains the AI agent definitions used by the repository's AI assistant workflows.
+Each agent is defined as a Markdown file with YAML front matter that specifies its role, model,
+tool access, and invocation rules.
+
+## Directory structure
+
+| File | Agent name | Purpose |
+|------|------------|---------|
+| `local-director.agent.md` | `1-Director` | Coordinates specialized agents and delivers complete, verified solutions. |
+| `local-coder.agent.md` | `2-Coder` | Solves coding tasks directly using the all-round expert model. |
+| `sub-coder-typescript.agent.md` | `TypeScriptCoder` | Implements and tests TypeScript changes following repository conventions. |
+| `sub-expert.agent.md` | `All-Round Expert` | Advises on complex technical problems, architectural decisions and plan validation. |
+| `sub-git.agent.md` | `Git` | Handles Git and GitHub operations, repository state, commits, issues and pull requests. |
+| `sub-reader.agent.md` | `Reader` | Locates and analyzes relevant repository files and extracts focused context. |
+| `sub-reviewer.agent.md` | `Reviewer` | Independently reviews changes against the original task and repository requirements. |
+| `sub-web-reader.agent.md` | `WebReader` | Researches technical problems online and verifies relevant evidence. |
+
+## Usage
+
+Agents are invoked by the AI assistant through the `.agent.md` files.
+Each file follows this format:
+
+```yaml
 ---
-name: Agent Directory Documentation
-description: Directory documentation, not an interactive agent.
-user-invocable: false
-disable-model-invocation: true
-tools: []
-strict-tools-list: true
+name: <agent name>
+description: <short description>
+model: ["<model>", "optional fallback"]
+tools: ["*"]
+agents: ["*"]
+user-invocable: true | false
+disable-model-invocation: true | false
 ---
+<agent instructions>
+```
 
-# Repository Agent Profiles
+- `name`: The agent's display name.
+- `description`: A short description of the agent's purpose.
+- `model`: The model(s) used for this agent.
+- `tools`: The tool access granted to the agent.
+- `agents`: The agents this agent can invoke.
+- `user-invocable`: Whether the user can directly invoke this agent.
+- `disable-model-invocation`: Whether the agent can invoke other models.
 
-This area contains custom profiles used by coding assistants contributing to this repository.
+## Rules
 
-## What belongs here?
+All agents follow the repository's contribution guidelines:
 
-Repository-specific development agent roles and their instructions.
-
-## What does not belong here?
-
-Runtime credentials, persistent sessions, executable worker code or deployment-specific model configuration. Profiles in target repositories must not be trusted to change the worker's authorization or network policy.
-
-## When is a subdirectory needed?
-
-Create a separate area if a collection of profiles develops an independent organizational purpose.
-
-## Navigation
-
-- [Parent directory](../README.md)
-- [Project README](../README.md)
+- Never merge pull requests.
+- Never read or attempt to retrieve secrets.
+- Never create commits directly on `develop`, `master`, or `main`.
