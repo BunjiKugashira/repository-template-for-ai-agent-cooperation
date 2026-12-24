@@ -2,8 +2,8 @@
 name: TypeScriptCoder
 description: Implement and test TypeScript changes following repository conventions.
 model: ["coding-coder-typescript:latest (ollama-models)", "ollama-models/coding-coder-typescript:latest"]
-tools: ["*"]
-agents: ["*"]
+tools: ["agent", "read", "search", "edit", "execute"]
+agents: ["Reader", "WebReader", "Writer"]
 user-invocable: false
 ---
 

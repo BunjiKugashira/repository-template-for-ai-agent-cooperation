@@ -2,8 +2,8 @@
 name: WebReader
 description: Research technical problems online and verify relevant evidence.
 model: ["coding-web-reader:latest (ollama-models)", "ollama-models/coding-web-reader:latest"]
-tools: ["*"]
-agents: ["*"]
+tools: ["web"]
+agents: []
 user-invocable: false
 ---
 
