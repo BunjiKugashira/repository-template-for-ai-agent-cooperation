@@ -2,8 +2,8 @@
 name: 2-Coder
 description: Solve coding tasks directly using the all-round expert model.
 model: ["coding:latest (ollama-models)", "ollama-models/coding:latest"]
-tools: ["*"]
-agents: ["*"]
+tools: ["agent", "read", "search", "edit", "execute", "todo"]
+agents: ["Reader", "Git", "WebReader", "TypeScriptCoder", "Reviewer", "Writer"]
 user-invocable: true
 disable-model-invocation: true
 ---

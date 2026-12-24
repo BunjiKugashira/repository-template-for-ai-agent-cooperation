@@ -2,8 +2,8 @@
 name: Reviewer
 description: Independently review changes against the original task and repository requirements.
 model: ["coding-reviewer:latest (ollama-models)", "ollama-models/coding-reviewer:latest"]
-tools: ["*"]
-agents: ["*"]
+tools: ["agent", "read", "search"]
+agents: ["Reader", "Git", "WebReader"]
 user-invocable: false
 ---
 

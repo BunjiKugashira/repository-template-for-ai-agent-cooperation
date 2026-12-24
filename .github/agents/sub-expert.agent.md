@@ -2,8 +2,8 @@
 name: All-Round Expert
 description: Advise on complex technical problems, architectural decisions and plan validation.
 model: ["coding:latest (ollama-models)", "ollama-models/coding:latest"]
-tools: ["*"]
-agents: ["*"]
+tools: ["agent", "read", "search"]
+agents: ["Reader", "Git", "WebReader"]
 user-invocable: false
 ---
 

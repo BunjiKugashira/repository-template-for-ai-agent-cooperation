@@ -2,8 +2,8 @@
 name: Reader
 description: Locate and analyze relevant repository files and extract focused context.
 model: ["coding-reader:latest (ollama-models)", "ollama-models/coding-reader:latest"]
-tools: ["*"]
-agents: ["*"]
+tools: ["read", "search"]
+agents: []
 user-invocable: false
 ---
 
