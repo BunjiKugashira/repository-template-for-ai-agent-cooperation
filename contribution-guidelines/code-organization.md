@@ -4,6 +4,15 @@ This guideline is mandatory for all contributions, whether created by people
 or AI agents. Apply the relevant parts according to the constructs supported
 by the programming language.
 
+## Naming
+
+Use clear, descriptive names for files, directories, classes, interfaces,
+functions, variables, and other identifiers. Names must convey their purpose
+and domain context and follow the conventions of the language and project.
+Avoid opaque names and abbreviations that are not established in that context.
+
+## Declaration order
+
 Place imports at the beginning of a code file whenever possible and sort them
 alphabetically. Arrange the remaining declarations in the following order:
 

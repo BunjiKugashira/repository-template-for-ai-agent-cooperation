@@ -110,6 +110,13 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    ESLint checks import and class-member ordering and limits cyclomatic
    complexity to 10; domain grouping and declaration ordering still require
    review. The Vitest tests cover the UI and server function with test doubles.
+   The starter keeps test files alongside application files under `src/`;
+   Vitest discovers only `src/**/*.test.{ts,tsx}` by default. When adding
+   other test locations or naming patterns, update its configuration and
+   verify discovery. Review ESLint, TypeScript, and build coverage as the
+   project grows so all relevant application and test code is checked, as
+   required by the
+   [continuous integration guideline](../contribution-guidelines/continuous-integration.md).
    The copied `project-tests` workflow
    also runs the repository automation tests, validates versions for pull
    requests targeting `develop` or `main`, and builds and starts the

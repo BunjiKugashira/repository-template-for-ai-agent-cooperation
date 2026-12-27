@@ -3,6 +3,20 @@
 This guideline is mandatory for all contributions, whether created by people
 or AI agents.
 
+## Project root and code boundaries
+
+The project root is for repository-wide material, such as project
+configuration, build entry points, and documentation. Do not place
+application implementation or test implementation directly in the project
+root. Place them in designated areas below the root, chosen according to the
+language, framework, and project structure.
+
+Keep application and test code clearly separated: use distinct files for
+tests and implementation, and organize them in identifiable test and
+application areas. Test files may be located alongside the code they test
+where that is appropriate for the project, or in separate directories. Do not
+mix test implementation into application implementation files.
+
 ## Directory descriptions
 
 Every directory belonging to the repository, including the root directory,
