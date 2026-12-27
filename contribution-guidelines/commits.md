@@ -33,3 +33,7 @@ Every commit message must follow the
 [Conventional Commits specification](https://www.conventionalcommits.org/en/).
 This includes commits created locally and commits contributed through pull
 requests.
+
+GitHub creates an `Initial plan` commit when starting a Copilot coding agent
+task. CI permits this GitHub-generated commit only; people and AI agents must
+not create commits with that message. Local commit checks remain strict.
