@@ -45,7 +45,7 @@ Optional [project templates](templates/README.md) include a
 [Docker starting point](templates/docker/) and its
 [GitHub integration](templates/docker/.github/), including
 [workflow templates](templates/docker/.github/workflows/). The
-[React starting point](templates/react/) includes an
+[React starting point](templates/react/README.md) includes an
 [application area](templates/react/src/) with a
 [user interface and server functionality](templates/react/src/app/), plus
 [shared application logic](templates/react/src/lib/). Its

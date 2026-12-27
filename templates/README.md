@@ -26,7 +26,7 @@ The [Docker templates](docker/) support projects that use containers;
 their [GitHub integration](docker/.github/) includes
 [workflow templates](docker/.github/workflows/).
 
-The [React template](react/) provides a full-stack application starting point.
+The [React template](react/README.md) provides a full-stack application starting point.
 Its [application area](react/src/) contains the [user interface](react/src/app/),
 server functionality, and [shared application logic](react/src/lib/). The
 [database area](react/prisma/) describes the data model. Its
@@ -60,8 +60,9 @@ separation.
 
 The [Docker setup guide](docker-setup.md) is kept outside the copied directory.
 
-The React template and its subdirectories, including `.vscode`, also omit
-directory descriptions so they do not overwrite existing project descriptions.
+The React template's subdirectories, including `.vscode`, also omit directory
+descriptions so they do not overwrite existing project descriptions. Its root
+description is excluded when copying the template.
 The template contains application, database, test, CI, and shared editor
 starting points, not project-specific business features or personal editor
 preferences. Separate distinct responsibilities into subdirectories.
