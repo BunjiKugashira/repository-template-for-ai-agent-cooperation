@@ -16,14 +16,16 @@ with PostgreSQL, and Zod. Return to the [template overview](README.md) or the
    together; their test workflows must also be combined.
 
    ```sh
-   cp -rf templates/react/. .
+   tar --exclude=./README.md -cf - -C templates/react . | tar -xf -
    ```
 
    If merging is necessary, copy individual files or preserve and merge the
    existing files instead of running this command unchanged.
 
-   The copied directories deliberately contain no `README.md`. Create or update
-   the project directory descriptions and navigation as required by the
+   The template's root `README.md` is excluded and its subdirectories
+   deliberately contain no `README.md`, so existing project descriptions are
+   not overwritten. Create or update project directory descriptions and
+   navigation as required by the
    [directory guideline](../contribution-guidelines/directory-structure.md).
 2. The template does not replace `package.json` or its lockfile. Review any
    existing scripts and merge the following where needed; these commands
