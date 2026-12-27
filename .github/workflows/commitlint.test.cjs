@@ -88,6 +88,86 @@ function checkHistory(sideMessage, mergeMessage) {
   }
 }
 
+function checkInitialPlan({ message = "Initial plan", branch = "copilot/task", verified = "true", empty = true, first = true } = {}) {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "initial-plan-test-"));
+  try {
+    fs.copyFileSync(path.join(root, "commitlint.config.cjs"), path.join(directory, "commitlint.config.cjs"));
+    fs.symlinkSync(path.join(root, "node_modules"), path.join(directory, "node_modules"), "dir");
+    const bin = path.join(directory, "bin");
+    fs.mkdirSync(bin);
+    fs.writeFileSync(path.join(bin, "gh"), `#!/bin/sh
+[ "$1" = api ] && [ "$3" = --jq ] || exit 1
+[ "$4" = '.commit.verification.verified and .commit.verification.reason == "valid" and .committer.login == "web-flow" and .commit.committer.name == "GitHub" and .commit.committer.email == "noreply@github.com"' ] || exit 1
+[ "$VERIFIED" != error ] || exit 1
+printf '%s\\n' "$VERIFIED"
+`, { mode: 0o755 });
+    const env = {
+      ...process.env,
+      PATH: `${bin}${path.delimiter}${process.env.PATH}`,
+      GIT_AUTHOR_NAME: "Test",
+      GIT_AUTHOR_EMAIL: "test@example.com",
+      GIT_COMMITTER_NAME: "GitHub",
+      GIT_COMMITTER_EMAIL: "noreply@github.com",
+      VERIFIED: verified,
+      HEAD_REF: branch,
+      GITHUB_REPOSITORY: "owner/repo",
+    };
+    const git = (...args) => execFileSync("git", args, { cwd: directory, encoding: "utf8", env }).trim();
+    git("init", "--quiet");
+    const tree = git("mktree");
+    const base = git("commit-tree", tree, "-m", "chore: base");
+    const parent = first ? base : git("commit-tree", tree, "-p", base, "-m", "feat: earlier");
+    let planTree = tree;
+    if (!empty) {
+      fs.writeFileSync(path.join(directory, "file"), "change");
+      git("add", "file");
+      planTree = git("write-tree");
+    }
+    const plan = git("commit-tree", planTree, "-p", parent, "-m", message);
+    const head = git("commit-tree", planTree, "-p", plan, "-m", "feat: later");
+    return spawnSync("bash", ["-eo", "pipefail", "-c", command], {
+      cwd: directory,
+      encoding: "utf8",
+      env: { ...env, BASE_SHA: base, HEAD_SHA: head },
+    });
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+test("accepts only the first empty verified GitHub Initial plan on a Copilot branch", () => {
+  const result = checkInitialPlan();
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /feat: later/);
+});
+
+test("rejects Initial plan lookalikes", async (t) => {
+  for (const [name, options] of [
+    ["unverified commit with spoofed GitHub identity", { verified: "false" }],
+    ["unavailable verification", { verified: "error" }],
+    ["commit on a non-Copilot branch", { branch: "feature/task" }],
+    ["nonempty commit", { empty: false }],
+    ["later commit", { first: false }],
+    ["message with extra body", { message: "Initial plan\n\nExtra text" }],
+  ]) {
+    await t.test(name, () => {
+      const result = checkInitialPlan(options);
+      assert.equal(result.status, 1, result.stdout + result.stderr);
+      assert.match(result.stdout, /type-empty/);
+    });
+  }
+});
+
+test("local commitlint still rejects Initial plan", () => {
+  const result = spawnSync("npx", ["--no-install", "commitlint"], {
+    cwd: root,
+    encoding: "utf8",
+    input: "Initial plan\n",
+  });
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stdout, /type-empty/);
+});
+
 test("ignores Git merge commits while checking valid branch commits", () => {
   const result = checkHistory("feat: side change", "Merge pull request #1 from feature");
   assert.equal(result.status, 0, result.stdout + result.stderr);

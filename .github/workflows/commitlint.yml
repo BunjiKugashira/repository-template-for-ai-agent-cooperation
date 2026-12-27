@@ -22,10 +22,21 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null
           commits="$(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")"
+          first_parent_commits="$(git rev-list --first-parent --reverse "$BASE_SHA..$HEAD_SHA")"
+          first_commit="${first_parent_commits%%$'\n'*}"
           while IFS= read -r commit; do
             [ -n "$commit" ] || continue
+            if [[ "$HEAD_REF" == copilot/* && "$commit" == "$first_commit" ]] &&
+              git show -s --format=%B "$commit" | cmp -s <(printf 'Initial plan\n\n') &&
+              [ "$(git rev-parse "$commit^{tree}")" = "$(git rev-parse "$commit^"'^{tree}')" ] &&
+              [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$commit" --jq '.commit.verification.verified and .commit.verification.reason == "valid" and .committer.login == "web-flow" and .commit.committer.name == "GitHub" and .commit.committer.email == "noreply@github.com"')" = true ]; then
+              echo "Skipping GitHub-generated Initial plan commit $commit"
+              continue
+            fi
             git show -s --format=%B "$commit" | npx --no-install commitlint --verbose
           done <<< "$commits"
