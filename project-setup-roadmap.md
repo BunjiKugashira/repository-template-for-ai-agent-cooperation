@@ -18,6 +18,9 @@ Return to the [project overview](.github/README.md).
       [React template](templates/react-setup.md) for its application and test
       setup.
 - [ ] Choose and configure a test framework for the project's language.
+- [ ] Define application and test areas and their directory descriptions
+      following the
+      [directory structure guideline](contribution-guidelines/directory-structure.md).
 - [ ] Add unit and integration tests following the
       [test-driven development guideline](contribution-guidelines/test-driven-development.md)
       and document how to run them locally.
@@ -30,6 +33,9 @@ Return to the [project overview](.github/README.md).
       its existing automation tests and the required check.
 - [ ] Verify that passing tests pass CI and a failing test blocks a pull
       request from merging.
+- [ ] Verify that discovery includes tests in every permitted location, as
+      required by the
+      [continuous integration guideline](contribution-guidelines/continuous-integration.md).
 
 ## Linter and CI
 
@@ -44,6 +50,10 @@ Return to the [project overview](.github/README.md).
 - [ ] Add a pull request CI check that runs the linter and fails on violations.
 - [ ] Require the lint check on protected branches and verify that a lint
       failure blocks merging.
+- [ ] Configure and verify linting, type checking where applicable, and builds
+      for all relevant application and test code, including code in any
+      additional permitted locations. Document the project's commands and
+      coverage.
 
 ## Build and release pipeline
 

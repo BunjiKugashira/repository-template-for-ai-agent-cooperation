@@ -3,6 +3,20 @@
 This guideline is mandatory for all contributions, whether created by people
 or AI agents.
 
+## Coverage of project checks
+
+Configure project checks, including tests, linting, type checking, and builds
+where applicable, to cover all relevant application and test code in every
+permitted location. Each check must include the code relevant to that check;
+do not let files or tests escape checks because their locations or naming
+patterns are missing from the configuration. Update discovery, inclusion,
+and exclusion settings as the project grows or its structure changes.
+
+Checks must fail when they detect errors, including test failures and expected
+tests not being discovered. Verify their coverage and failure behavior locally
+and in CI. Document the project-specific commands and locations in project or
+template documentation.
+
 ## Required test check
 
 Every pull request targeting a protected branch must pass the project's tests

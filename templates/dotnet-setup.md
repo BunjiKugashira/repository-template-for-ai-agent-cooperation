@@ -40,6 +40,12 @@ PostgreSQL. Return to the [template overview](README.md) or the
    The project uses nullable reference types, treats warnings as errors, and
    checks cyclomatic complexity with a maximum of 10. The included tests
    exercise configuration validation and HTTP responses using a test probe.
+   These commands build and format the projects in `Project.slnx` and run the
+   specified test project. Add new projects to the solution and update the
+   test commands and CI workflow for every test project; verify discovery and
+   that all relevant application and test code is checked as the project
+   grows, following the
+   [continuous integration guideline](../contribution-guidelines/continuous-integration.md).
    The `project-tests` workflow also runs the application against a disposable
    PostgreSQL service, runs the repository automation tests, and validates
    versions for pull requests targeting `develop` or `main`. Its trust
